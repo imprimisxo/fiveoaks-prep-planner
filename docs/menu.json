@@ -11,7 +11,7 @@
     { "item": "Sourdough Starter", "task": "Feed sourdough starter" }
   ],
   "_daily_tasks_note": "Chef, 2026-11-14: \"Feed sourdough starter\" is the first task on every day's sheet, every day from today through the last booked dinner, including days with no other prep (Chef's pick; FiveOaks_SOP_Sourdough_Starter feeds the mother every 24 hours at room temperature). A daily task never goes past due: a missed day does not carry over. Each entry: item (the Item column) and task.",
-  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP.",
+  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP. The Creole Hummus joined the Non-duck group on 2026-11-29 (2 shared boards with toasted pita and crudités).",
   "appetizers": {
     "asian-grilled-duck": {
       "category": "duck",
@@ -425,6 +425,14 @@
       "components": [
         "Fried Oysters",
         "Louisiana Creole Rémoulade"
+      ]
+    },
+    "creole-hummus": {
+      "category": "non-duck",
+      "name": "Creole Hummus",
+      "short": "Creole Hummus",
+      "components": [
+        "Creole Hummus"
       ]
     }
   },
@@ -1531,6 +1539,18 @@
         "-30 minutes, fryer to 375°F; fold, taste, portion rémoulade 30 g cups",
         "-15 minutes, fry frozen oysters per package; hold at 200°F up to 15 min",
         "0 hours, plate 3 oysters per guest with a 30 g rémoulade cup"
+      ]
+    },
+    "Creole Hummus": {
+      "course": "appetizers",
+      "_note": "Added 2026-11-29 from FiveOaks_SOP_Creole_Hummus (SOP/Appetizers/Non-Duck Appetizers), on the SOP's Step 1 timeline; Chef approved the SOP and said publish the same day. Source batch kept (two 16 oz cans, about 940 g, 60 g a guest), served as 2 shared boards, 1 per 6 guests (360 g a bowl, about 200 g spare), with toasted pita dusted with blackened seasoning and red and green bell pepper and celery crudités. Garlic and blackened seasoning cooked in olive oil on low, then the hummus processed and chilled in a shallow container at -1 day (the SOP allows -2; it keeps 3 days and needs at least 2 hours in the cooler); pepper strips, celery sticks, and garnish cut and chilled at -2 hours; oven to 375°F and 6 pitas oiled, seasoned, and cut at -1 1/2 hours, toasted 10-12 minutes from -1 1/4 hours; hummus into 2 bowls of 360 g, swirled, garnished, and back into the cooler at -20 minutes; 2 boards built at -5 minutes (24 pita triangles, about 300 g pepper strips, and 12 celery sticks each); boards out at 6:00 PM, 1 per 6 guests, and back to the kitchen 2 hours later. The SOP's 8 timeline rows run as 6 here: the two pita rows are one row, with the toast 15 minutes later in the task text, and each timed task is 45 characters or less so it stays on one line with its date suffix at 8 pt.",
+      "tasks": [
+        "-1 days, make garlic oil and hummus; chill; check pita, veg",
+        "-2 hours, cut pepper strips, celery, garnish; chill",
+        "-1 1/2 hours, oven 375°F; oil, cut pita; toast 15 min later",
+        "-20 minutes, hummus in 2 bowls; swirl, garnish, chill",
+        "-5 minutes, build 2 boards: hummus, pita, crudités",
+        "0 hours, boards out, 1 per 6 guests; back in after 2 h"
       ]
     }
   }
