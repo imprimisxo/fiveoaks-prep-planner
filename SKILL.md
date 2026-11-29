@@ -479,7 +479,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 51 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 52 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -858,6 +858,19 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     and print once on a night that also has the Crab Cakes. Its 3 rows put the heaviest
     menu at 711.8 pt with 3 spill sheets of 112,500 (3,750 single-dinner menus), the 5th
     lightest of the 27 Non-duck dishes on that sweep.
+    The Creole Hummus ("Creole Hummus") joined the Non-duck group on 2026-11-29 from its
+    new SOP (Chef approved it and said publish): the source's two-can batch (about 940 g,
+    60 g a guest) as 2 shared boards, 1 per 6 guests, 360 g a bowl, with pita toasted with
+    blackened seasoning and red and green bell pepper and celery crudités. Garlic oil and
+    hummus made and chilled at -1 day (the SOP allows -2; it keeps 3 days); crudités and
+    garnish cut at -2 hours; oven to 375°F and pita oiled, seasoned, and cut at -1 1/2
+    hours, toasted 15 minutes later; hummus into 2 bowls and garnished at -20 minutes;
+    2 boards built at -5 minutes; boards out at 6:00 PM and back in 2 hours later. The
+    SOP's 8 timeline rows run as 6 here. Its first timed rows ran 49-53 characters and
+    wrapped on the Service Timeline once the date suffix was added (28 spill sheets);
+    cut to 45 characters or less, they put the heaviest menu at 703.8 pt with 1 spill
+    sheet of 112,500 (3,750 single-dinner menus), the 5th lightest of the 28 Non-duck
+    dishes on that sweep.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
