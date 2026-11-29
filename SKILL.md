@@ -479,7 +479,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 50 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 51 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -587,7 +587,9 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
   747.1 pt, 32). One merged row still gave 707.1 pt, 2 sheets. Folding the work into the
   dishes' rows (Chef's OK, 2026-11-11) brings catfish back to 696.6 pt, 0 sheets, and crab
   cakes back to their pre-swap numbers (worst 705.1 pt with the Mushroom Arancini, 4
-  sheets, all with the Arancini or Mushroom Tart, as before).
+  sheets, all with the Arancini or Mushroom Tart, as before). Since 2026-11-26 it is also on
+  the Fried Oysters (below), as a 30 g cup beside the oysters; the oysters' -30 minute
+  fryer row folds, tastes, and portions it.
 - **Duck Asian Egg Rolls make-ahead:** filling cooked, squeezed, rolled, and frozen at -9 days,
   not -1 day. Chef changed the SOP's Step 1 plan on 2026-11-09. The confit and wrappers thaw
   at -10 days, and the frozen rolls hold 60 days. On 2026-11-18 Chef added two sauces beside
@@ -845,6 +847,17 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     2 lined baskets of 24, 1 per 6 guests, or 4 a plate. Its 6 rows put the heaviest menu
     at 697.0 pt with no spill (3,125 single-dinner menus), level with the Shrimp & Crab Dip
     on the same sweep.
+    The Fried Oysters with Louisiana Creole Rémoulade ("Fried Oysters") joined the
+    Non-duck group on 2026-11-26 (Chef: "Add fried oysters and Louisiana Remoulade to the
+    non-duck appetizers"). There is no oyster SOP: Chef picked a purchased frozen breaded
+    oyster, fried from frozen per its package, plated 3 per guest with a 30 g rémoulade cup
+    (the rémoulade SOP's appetizer portion), and approved the rows from a preview: fryer to
+    375°F and the rémoulade folded, tasted, and portioned into 30 g cups at -30 minutes;
+    oysters fried per package and held at 200°F up to 15 minutes from -15 minutes; plated
+    at 6:00 PM. The rémoulade's own -2 day check and -1 day make rows come with the dish
+    and print once on a night that also has the Crab Cakes. Its 3 rows put the heaviest
+    menu at 711.8 pt with 3 spill sheets of 112,500 (3,750 single-dinner menus), the 5th
+    lightest of the 27 Non-duck dishes on that sweep.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
