@@ -11,7 +11,7 @@
     { "item": "Sourdough Starter", "task": "Feed sourdough starter" }
   ],
   "_daily_tasks_note": "Chef, 2026-11-14: \"Feed sourdough starter\" is the first task on every day's sheet, every day from today through the last booked dinner, including days with no other prep (Chef's pick; FiveOaks_SOP_Sourdough_Starter feeds the mother every 24 hours at room temperature). A daily task never goes past due: a missed day does not carry over. Each entry: item (the Item column) and task.",
-  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini).",
+  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP.",
   "appetizers": {
     "asian-grilled-duck": {
       "category": "duck",
@@ -416,6 +416,15 @@
       "short": "Hushpuppies",
       "components": [
         "Hushpuppies"
+      ]
+    },
+    "fried-oysters": {
+      "category": "non-duck",
+      "name": "Fried Oysters with Louisiana Creole Rémoulade",
+      "short": "Fried Oysters",
+      "components": [
+        "Fried Oysters",
+        "Louisiana Creole Rémoulade"
       ]
     }
   },
@@ -901,7 +910,7 @@
     },
     "Louisiana Creole Rémoulade": {
       "course": "appetizers",
-      "_note": "Added 2026-11-10 from FiveOaks_SOP_Louisiana_Creole_Remoulade (SOP/Sauces), Chef's call: replaces the Meyer lemon aioli on the Duck Confit Crab Cakes and the tartar on the Southern Fried Catfish Bites. The SOP makes a 1 kg batch on Day -1 and rests it overnight (2 hours minimum); it holds 4 days at 41°F and does not freeze. Listed in both dishes, it prints once per dinner when both are served. Since 2026-11-11 its SOP Step 6 service work (fold from the bottom, taste, thin the service portion, fill the squeeze bottle) rides in each dish's own -1 hour row instead of two rémoulade rows, so a catfish or crab cake night prints no extra service rows. The two separate rows put the heaviest catfish nights over one page (738.1 pt, 22 of 3,000 menus). On a night with both dishes, each row thins and bottles that dish's own portion.",
+      "_note": "Added 2026-11-10 from FiveOaks_SOP_Louisiana_Creole_Remoulade (SOP/Sauces), Chef's call: replaces the Meyer lemon aioli on the Duck Confit Crab Cakes and the tartar on the Southern Fried Catfish Bites. The SOP makes a 1 kg batch on Day -1 and rests it overnight (2 hours minimum); it holds 4 days at 41°F and does not freeze. Listed in both dishes, it prints once per dinner when both are served. Since 2026-11-11 its SOP Step 6 service work (fold from the bottom, taste, thin the service portion, fill the squeeze bottle) rides in each dish's own -1 hour row instead of two rémoulade rows, so a catfish or crab cake night prints no extra service rows. The two separate rows put the heaviest catfish nights over one page (738.1 pt, 22 of 3,000 menus). On a night with both dishes, each row thins and bottles that dish's own portion. Since 2026-11-26 it is also on the Fried Oysters (Non-duck), served as a 30 g cup beside 3 oysters; the oysters' -30 minute fryer row folds, tastes, and portions it. A dinner with the Crab Cakes and the Fried Oysters prints its two rows once.",
       "tasks": [
         "-2 days, check Duke's mayo, Creole mustard, Heinz chili sauce, horseradish, capers, dill pickle, lemons, celery, green onions, parsley",
         "-1 days, make Louisiana Creole rémoulade per SOP; rest in reefer overnight"
@@ -1513,6 +1522,15 @@
         "-35 minutes, test fry 2 at 20 g; 160°F center; adjust batter",
         "-30 minutes, fry 4-5 batches, 3-4 min; salt; hold 200°F uncovered",
         "0 hours, 2 lined baskets of 24, 1 per 6 guests, or 4 a plate"
+      ]
+    },
+    "Fried Oysters": {
+      "course": "appetizers",
+      "_note": "Added 2026-11-26, Chef: \"Add fried oysters and Louisiana Remoulade to the non-duck appetizers.\" No SOP: Chef picked a purchased frozen breaded oyster, fried from frozen per its package, plated 3 per guest with a 30 g cup of Louisiana Creole Rémoulade (the rémoulade SOP's appetizer portion), and approved these rows as a preview the same day. The rémoulade's -2 day check and -1 day make rows come from its own component. Its SOP Step 6 service work (fold, taste) rides in the -30 minute fryer row, as on the Catfish Bites and Crab Cakes, and the service portion goes into 30 g cups instead of being thinned for a squeeze bottle. Oil that has fried oysters carries the shellfish allergen; fryer order is Chef's call on site.",
+      "tasks": [
+        "-30 minutes, fryer to 375°F; fold, taste, portion rémoulade 30 g cups",
+        "-15 minutes, fry frozen oysters per package; hold at 200°F up to 15 min",
+        "0 hours, plate 3 oysters per guest with a 30 g rémoulade cup"
       ]
     }
   }
