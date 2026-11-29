@@ -11,7 +11,7 @@
     { "item": "Sourdough Starter", "task": "Feed sourdough starter" }
   ],
   "_daily_tasks_note": "Chef, 2026-11-14: \"Feed sourdough starter\" is the first task on every day's sheet, every day from today through the last booked dinner, including days with no other prep (Chef's pick; FiveOaks_SOP_Sourdough_Starter feeds the mother every 24 hours at room temperature). A daily task never goes past due: a missed day does not carry over. Each entry: item (the Item column) and task.",
-  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP. The Creole Hummus joined the Non-duck group on 2026-11-29 (2 shared boards with toasted pita and crudités).",
+  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP. The Creole Hummus joined the Non-duck group on 2026-11-29 (2 shared boards with toasted pita and crudités). The Crawfish, Spinach & Artichoke Bread joined the Non-duck group the same day (12 plates of 2 pieces).",
   "appetizers": {
     "asian-grilled-duck": {
       "category": "duck",
@@ -433,6 +433,14 @@
       "short": "Creole Hummus",
       "components": [
         "Creole Hummus"
+      ]
+    },
+    "crawfish-spinach-artichoke-bread": {
+      "category": "non-duck",
+      "name": "Crawfish, Spinach & Artichoke Bread",
+      "short": "Crawfish Bread",
+      "components": [
+        "Crawfish, Spinach & Artichoke Bread"
       ]
     }
   },
@@ -1551,6 +1559,18 @@
         "-20 minutes, hummus in 2 bowls; swirl, garnish, chill",
         "-5 minutes, build 2 boards: hummus, pita, crudités",
         "0 hours, boards out, 1 per 6 guests; back in after 2 h"
+      ]
+    },
+    "Crawfish, Spinach & Artichoke Bread": {
+      "course": "appetizers",
+      "_note": "Added 2026-11-29 from FiveOaks_SOP_Crawfish_Spinach_and_Artichoke_Bread (SOP/Appetizers/Non-Duck Appetizers, written 2026-11-05), on the SOP's Step 1 production plan; Chef said publish the same day. The SOP is 1.5 times the source loaf: 12 plates of 2 pieces (24), cut from 3 toasted French bread halves (2 loaves, the 4th half a spare), about 500 g filling and 60 g Monterey Jack per half. Crawfish tails (2 bags of 1 lb, 510 g drained) into the walk-in to thaw at -2 days; spinach wilted and squeezed, Parmesan Alfredo, crawfish sautéed with shallot, red pepper, garlic, and artichokes, combined, weighed, and chilled at -1 day (the SOP says use the filling within 24 hours); oven to 400°F and the 3 halves split, garlic-buttered, and toasted 5-6 minutes at -1 1/2 hours (my pick inside the SOP's up-to-4-hours window); oven to 375°F, filling spread and Jack on at -45 minutes; baked 15-20 minutes to a 165°F center, broiled, and rested 3 minutes from -35 minutes; each half cut into 8 and plated 2 a plate with parsley, green onion tops, and lemon drops at -10 minutes, out at 6:00 PM. Each timed task is 45 characters or less so it stays on one line with its date suffix at 8 pt.",
+      "tasks": [
+        "-2 days, crawfish tails to walk-in to thaw (2 x 1 lb bags)",
+        "-1 days, make crawfish filling per SOP, chill; 2 loaves on hand",
+        "-1 1/2 hours, oven 400°F; split, butter, toast 3 halves",
+        "-45 minutes, oven 375°F; spread filling, Jack on 3 halves",
+        "-35 minutes, bake 15-20 min to 165°F; broil; rest 3 min",
+        "-10 minutes, cut 8 per half; plate 2; herbs, lemon drops"
       ]
     }
   }
