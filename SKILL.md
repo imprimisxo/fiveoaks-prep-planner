@@ -479,7 +479,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 52 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 53 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -871,6 +871,18 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     cut to 45 characters or less, they put the heaviest menu at 703.8 pt with 1 spill
     sheet of 112,500 (3,750 single-dinner menus), the 5th lightest of the 28 Non-duck
     dishes on that sweep.
+    The Crawfish, Spinach & Artichoke Bread ("Crawfish Bread") joined the Non-duck group
+    on 2026-11-29 from FiveOaks_SOP_Crawfish_Spinach_and_Artichoke_Bread (written
+    2026-11-05; Chef said publish): 1.5 times the source loaf, 12 plates of 2 pieces cut
+    from 3 toasted French bread halves (2 loaves, the 4th half a spare), about 500 g
+    filling and 60 g Monterey Jack per half. Crawfish tails into the walk-in to thaw at
+    -2 days; filling made and chilled at -1 day (the SOP says use it within 24 hours);
+    oven to 400°F and the 3 halves split, garlic-buttered, and toasted at -1 1/2 hours
+    (inside the SOP's up-to-4-hours window); oven to 375°F, filling and Jack on at -45
+    minutes; baked 15-20 minutes to a 165°F center, broiled, and rested 3 minutes from
+    -35 minutes; cut 8 per half and plated 2 a plate with parsley, green onion tops, and
+    lemon drops at -10 minutes. Its 6 rows, each timed task 45 characters or less, put
+    the heaviest menu at 697.5 pt with no spill (3,750 single-dinner menus).
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
