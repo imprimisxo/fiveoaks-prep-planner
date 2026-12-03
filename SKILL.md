@@ -479,7 +479,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 53 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 54 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -883,6 +883,20 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     -35 minutes; cut 8 per half and plated 2 a plate with parsley, green onion tops, and
     lemon drops at -10 minutes. Its 6 rows, each timed task 45 characters or less, put
     the heaviest menu at 697.5 pt with no spill (3,750 single-dinner menus).
+    The Bacon-Wrapped Quail Bites with Jalapeño ("Quail Bites") joined the Non-duck group
+    on 2026-12-03 from FiveOaks_SOP_Bacon_Wrapped_Quail_Bites_with_Jalapeno (written
+    2026-11-05, revised to BEK #486080 with its sauces and approved 2026-11-29; Chef said
+    add it to the planner): 24 Plantation bacon-wrapped marinated quail breasts, 1 a
+    guest, each with a jalapeño round tucked under the bacon and a brown sugar and smoked
+    paprika dusting, passed on 2 platters of 12 with a 60 g ramekin each of comeback sauce
+    and cilantro lime crema. Quail into the walk-in to thaw at -2 days; comeback sauce per
+    its SOP (180 g) and the crème fraîche crema made at -1 day; jalapeños cut, dusting
+    mixed, and the breasts tucked, picked, and racked at -1 day (they hold 24 hours); both
+    ovens to 400°F, pans out, and the 6 ramekins filled at -45 minutes; dusted, roasted 10
+    minutes, turned, and dusted again from -30 minutes, 18-22 minutes in all; probed to
+    165°F, rested 3 minutes, and set on 2 platters at -10 minutes. Its 6 rows, each timed
+    task 45 characters or less, put the heaviest menu at 697.5 pt with no spill (3,750
+    single-dinner menus).
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
