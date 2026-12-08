@@ -582,6 +582,15 @@
         "Lemon Icebox Pie",
         "Homemade Sweetened Whipped Cream"
       ]
+    },
+    "fudgy-cocoa-brownie": {
+      "name": "Fudgy Cocoa Brownie with Blue Bell Ice Cream and Homemade Hot Fudge",
+      "short": "Fudgy Cocoa Brownie",
+      "components": [
+        "Fudgy Cocoa Brownies",
+        "Blue Bell Ice Cream",
+        "Homemade Hot Fudge"
+      ]
     }
   },
   "components": {
@@ -1287,6 +1296,15 @@
         "-1 days, make the lemon icebox pies per SOP, chill overnight",
         "-15 minutes, rinse raspberries; slice pies 8 per pie, hot knife",
         "0 hours, pipe cream, zest, add 3 raspberries, serve"
+      ]
+    },
+    "Fudgy Cocoa Brownies": {
+      "_note": "Chef, 2026-12-05: added to the planner as dessert #6 from FiveOaks_SOP_Fudgy_Cocoa_Brownies (SOP/Dessert): one 9 x 13 pan, 12 plated bars, 1 per guest; 2 pans for 13-24 guests. Chef: do not replace the box mix, so the Warm Chocolate Brownie (dessert #4, box mix since 2026-11-19) stays as it is. Same day per the SOP's production plan: start at -7 hours, cool 1 1/2-2 hours in the pan, then chill uncut 1-2 hours; cut at least 1 hour before service; warm the bars at 300°F for 5-6 minutes 10-15 minutes before plating, in the oven not holding the fudge. The plate is the SOP's: Blue Bell scoop and one Homemade Hot Fudge serving, from the shared rows. Cooling, chilling and cutting ride in the -7 hour row (a separate -2 hour cut row took the dessert from 186 to 319 sheets that may spill); the -15 minute warm row is my call from the SOP.",
+      "course": "dessert",
+      "tasks": [
+        "-7 hours, make brownies per SOP; cool, chill, cut bars",
+        "-15 minutes, warm bars at 300°F for 5-6 minutes",
+        "0 hours, plate and serve"
       ]
     },
     "Blue Bell Ice Cream": {
