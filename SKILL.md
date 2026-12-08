@@ -195,7 +195,8 @@ These are the rules the generator applies. Know them so you can explain a sheet 
   timeline from the daily prep list. create a separate document for that."). The prep list
   carries Every Day, Past Due and Advance Prep; the timeline is a second .docx with one sheet
   per day that has timed tasks: the logo, "Service Timeline: <date>", the same Tonight and
-  course-times lines and sign-off, then the Time / Item / Task table. On the page each day
+  course-times lines and sign-off, then the Time / Item / Task table, its Task header
+  naming tonight's dinner date, "Task (for Tue 12/29)" (below). On the page each day
   has a View and a Download button for each. The Advance Prep note still names the time the
   timeline starts. Each document picks its own print density, so a service day's prep list
   no longer shrinks to fit its timeline. `build()` returns `doc` (prep list) and
@@ -217,6 +218,14 @@ These are the rules the generator applies. Know them so you can explain a sheet 
   Jones 11/25") and gets nothing more. The date goes on after the check-off key is taken,
   so a menu.json task never needs a date in it and earlier ticks still hold. The shorter
   form, not "(for Tue 11/24 dinner)", keeps more days to one printed page.
+- **On the Service Timeline, tonight's date shows once** (Chef, 2026-12-07, picking
+  Option 1 of the page-fit options). A timeline row for that night's dinner carries no
+  "(for Tue 12/29)"; the Task column header reads "Task (for Tue 12/29)" instead, in the
+  Word file and on screen (`sheet.timelineTaskHead`). A timeline row for any other night's
+  dinner (an offset past midnight) keeps its own date, and so does every Past Due and
+  Advance Prep row. The same date on all 40 rows of a full service night was what put
+  timelines over one page: a 12/07 sweep of all 140,000 single-dinner menus had 1,377
+  timelines that might spill before this, none after.
 - **Daily tasks open every sheet.** `daily_tasks` in `menu.json` (Chef, 2026-11-14: "Feed
   sourdough starter", the first task each day; the Sourdough Starter SOP feeds the mother
   every 24 hours) print under **Every Day**, ahead of Past Due. A daily task is never past
@@ -282,6 +291,9 @@ uses the largest density that fits:
 
 - 10pt (`normal`) is the default.
 - 9pt (`compact`) and 8pt (`tight`) are used only on the days that need them.
+- 7.5pt (`smallest`) only when 8pt won't fit (Chef, 2026-12-07, with the timeline date
+  shown once, above). In the 12/07 sweep, 262 of 140,000 single-dinner timelines used it;
+  no single-dinner prep list needs it.
 
 The printed schedule shows the choice on each day's line, for example
 `[compact, est 685 of 706 pt]`, then the Service Timeline's own on a service day, for example
@@ -292,14 +304,28 @@ salad or soup, entree, and dessert every night put its two fullest days at 9pt, 
 measured within about 5pt of the estimate. A sheet must fit with an 8pt margin to spare
 (`FIT_MARGIN`).
 
-- **`MAY SPILL` on a day:** it doesn't fit even at 8pt. Since the timeline split
-  (2026-11-20) no single-dinner prep list spills; a sweep of all 84,375 single-dinner menus
-  left 987 timelines that may spill, the heaviest with Asian Grilled Duck, the Ahi sushi
-  rolls, a salad, an entree and a dessert (about 756 pt of 706). Two parties on one night
-  also spill the timeline (53 rows est 923 pt). Mention it in the delivery message. The
-  header row repeats on the second page, so it's usable.
-- **A render that spills on a day the estimate cleared:** the estimator is off. Raise
-  `FIT_MARGIN` or `CHAR_EM` in the generator rather than shrinking the 10pt default.
+The wrap measures each word with IBM Plex Sans Condensed's own glyph widths (`PLEX_REGULAR`,
+`PLEX_BOLD` in `prep_core.js`) since 2026-12-07. Before, it used one average width (0.40 em)
+for every letter, and Title Case item names run wider: a timeline estimated at 696.8 of
+697.6 pt wrapped "Chocolate Chip Skillet Cookie, Homemade Hot Fudge" twice in Word and put
+its last row on a second page. With the glyph widths, the heaviest single-dinner timeline
+at each size rendered through Word on one page, and the estimate ran a little high every
+time (safe side):
+
+| Size | Estimate | Word | Room left on the page |
+|---|---|---|---|
+| 10pt, 24 rows | 697.5 pt | 690.0 pt | 15.6 pt |
+| 9pt, 31 rows | 697.4 pt | 686.5 pt | 19.1 pt |
+| 8pt, 41 rows | 696.8 pt | 685.0 pt | 20.6 pt |
+| 7.5pt, 42 rows | 682.3 pt | 670.2 pt | 35.4 pt |
+
+- **`MAY SPILL` on a day:** it doesn't fit even at 7.5pt. In the 12/07 sweep of all 140,000
+  single-dinner menus (today 12/01, dinner Tue 12/29), no prep list or timeline may spill.
+  Two parties on one night can still spill the timeline. Mention it in the delivery
+  message. The header row repeats on the second page, so it's usable.
+- **A render that spills on a day the estimate cleared:** the estimator is off. Check the
+  wrapped cells against Word first (a character missing from `PLEX_EXTRA` is counted wide),
+  then raise `FIT_MARGIN` rather than shrinking the 10pt default.
 
 Things not to undo, each one bought back page space:
 
