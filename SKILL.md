@@ -505,7 +505,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 55 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 56 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -943,6 +943,18 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     minutes; baked 5-8 minutes to 160°F at -10 minutes, with the SOP's -2 minute probe and
     platters folded into that row; all 24 passed within 5 minutes of the oven at 0 hours.
     Its 7 rows, each timed task 45 characters or less.
+    The Lacto-Fermented Tomato Bruschetta ("Bruschetta") joined the Non-duck group on
+    2026-12-07 from FiveOaks_SOP_Lacto_Fermented_Tomato_Bruschetta (written 2026-12-05;
+    Chef approved it and said publish): the source's 12 large bruschetta, 1 a guest on a
+    small plate, grilled sourdough with about 59 g of a 75/25 fermented and fresh cherry
+    tomato topping, Parmigiano, micro basil, and finishing oil. Tomatoes salted and jarred
+    at -14 days (pH read daily) and into the cooler at -7 days once the pH holds at 4.1 or
+    below; garlic roasted and the rest checked at -1 day; bread sliced and wrapped at -8
+    hours (the SOP's event morning); pH check and topping mixed without basil at -1 1/2
+    hours; grill on, mise, and bread oiled at -45 minutes; bread grilled, garlic-rubbed,
+    and salted, and the basil folded in at -15 minutes; plated and served at -5 minutes.
+    The SOP's 7 event-day rows merged to 5, each timed task 45 characters or less:
+    4,375 single-dinner menus, heaviest 697.0 pt, no spill.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
