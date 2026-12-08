@@ -106,6 +106,7 @@ question tool: it caps a question at 4 options, and there are 24 duck appetizers
         <button type="button" class="elicit-pill" data-value="louisiana-boudin-scotch-eggs">Louisiana Boudin Scotch Eggs</button>
         <button type="button" class="elicit-pill" data-value="mushroom-and-cheese-arancini">Mushroom &amp; Cheese Arancini</button>
         <button type="button" class="elicit-pill" data-value="nest-egg-coddled-egg-smoked-butter-mushrooms">Nest Egg (Coddled Egg, Smoked Butter &amp; Mushrooms)</button>
+        <button type="button" class="elicit-pill" data-value="puffed-parmesan-crostini">Puffed Parmesan Crostini</button>
         <button type="button" class="elicit-pill" data-value="rustic-eggplant-caponata-crostini">Rustic Eggplant Caponata Crostini</button>
         <button type="button" class="elicit-pill" data-value="sausage-stuffed-mushroom-caps">Sausage-Stuffed Mushroom Caps</button>
         <button type="button" class="elicit-pill" data-value="shrimp-and-crab-dip">Shrimp &amp; Crab Dip</button>

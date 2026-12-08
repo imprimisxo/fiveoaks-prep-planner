@@ -479,7 +479,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 54 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 55 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -906,6 +906,17 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     165°F, rested 3 minutes, and set on 2 platters at -10 minutes. Its 6 rows, each timed
     task 45 characters or less, put the heaviest menu at 697.5 pt with no spill (3,750
     single-dinner menus).
+    The Puffed Parmesan Crostini ("Parmesan Crostini") joined the Non-duck group on
+    2026-12-07 from FiveOaks_SOP_Puffed_Parmesan_Crostini (written and approved
+    2026-12-05; Chef said publish to both): 24 garlic-rubbed baguette crostini, 2 a guest,
+    each with a piped 10 g dome of Parmesan base folded into whipped egg whites, baked to
+    160°F and passed warm on 2 platters of 12. Slices toasted at 375°F, garlic-rubbed, and
+    stored airtight at -1 day (never refrigerated); eggs separated and the Parmesan base
+    made at -2 hours; oven to 425°F (400°F convection) and whites out at -45 minutes; base
+    out and 2 pans of 12 set at -30 minutes; whites whipped, folded, and piped at -20
+    minutes; baked 5-8 minutes to 160°F at -10 minutes, with the SOP's -2 minute probe and
+    platters folded into that row; all 24 passed within 5 minutes of the oven at 0 hours.
+    Its 7 rows, each timed task 45 characters or less.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
