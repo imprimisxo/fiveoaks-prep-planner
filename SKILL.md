@@ -62,7 +62,7 @@ under `appetizers`; the web app and the chat selection menu show them as buttons
 | Guests | Prints in every band so the cook knows how many steaks, slices, skillets |
 | Salad or soup | 1-4, see below, or `none` |
 | Meal | 1-5, see below |
-| Dessert | `skillet-cookie`, `cheesecake`, `bread-pudding`, `brownie`, `lemon-icebox-pie`, or `none` |
+| Dessert | `skillet-cookie`, `cheesecake`, `bread-pudding`, `brownie`, `lemon-icebox-pie`, `fudgy-cocoa-brownie`, or `none` |
 
 | Salad or soup | Key | Earliest prep |
 |---|---|---|
@@ -525,6 +525,15 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
   Homemade Sweetened Whipped Cream rows (as on the cheesecake and bread pudding), not the
   SOP's own 357 g garnish cream. It's the lightest of the five desserts in the page-fit
   sweep: 101 spill sheets of 506,250, against 102 to 437 for the other four.
+- **Fudgy Cocoa Brownie** (Chef, 2026-12-05): the sixth dessert, `fudgy-cocoa-brownie`, from
+  FiveOaks_SOP_Fudgy_Cocoa_Brownies (SOP/Dessert): a scratch cocoa brownie, one 9 x 13 pan
+  of 12 plated bars (2 pans for 13-24 guests), with the same Blue Bell and Homemade Hot
+  Fudge rows as the Brownie. Chef said not to replace the box mix, so the Warm Chocolate
+  Brownie (`brownie`) stays as it is and this is a second brownie card. Rows: make at
+  -7 hours (1:00 PM) per the SOP's same-day plan, cooling, chilling and cutting the bars on
+  the same row; warm the bars at 300°F for 5-6 minutes at -15 minutes; plate at 8:00 PM.
+  The warm row costs a line: 186 spill sheets of 581,250 in the page-fit sweep, against 63
+  to 315 for the other five (the Brownie 109). A separate -2 hour cut row made it 319.
 - **Prime Rib** (Chef, 2026-11-19, revising his 11/14 list, which replaced the 10/22 one):
   thaw -8 days, dry brine -4 days for 72 hours, sous vide -1 day for 12 hours, then out of
   the bath the same day (bag juices saved for the Red Wine Au Jus) and air dried overnight
