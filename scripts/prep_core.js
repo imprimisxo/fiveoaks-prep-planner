@@ -122,23 +122,47 @@ const PAST_COLS = [COL_BOX, 1080, 3500, W - COL_BOX - 1080 - 3500];      // box 
 // Chef wants one sheet per day, even on heavy nights (a salad or soup, entree, and dessert
 // plus advance prep for later dinners). Each sheet uses the largest density whose
 // estimated height fits the page: 10pt normally, 9pt or 8pt only on the days that need
-// it. Sizes are half-points, line and pad are twips. Exact line heights: IBM Plex sets
-// 10pt on a ~13pt line, and the exact 12.5pt line saves about 1pt per table line.
+// it, and 7.5pt only when 8pt won't fit (Chef, 2026-12-07; in a sweep of all 140,000
+// single-dinner menus that day, 262 Service Timelines needed it). Sizes are
+// half-points, line and pad are twips. Exact line heights: IBM Plex sets 10pt on a ~13pt
+// line, and the exact 12.5pt line saves about 1pt per table line.
 const DENSITIES = [
-  { name: 'normal',  sz: 20, line: 250, pad: 15, box: 22, h2: 26, note: 17 },   // 10pt
-  { name: 'compact', sz: 18, line: 225, pad: 10, box: 20, h2: 24, note: 16 },   //  9pt
-  { name: 'tight',   sz: 16, line: 200, pad: 5,  box: 18, h2: 22, note: 15 },   //  8pt
+  { name: 'normal',   sz: 20, line: 250, pad: 15, box: 22, h2: 26, note: 17 },   // 10pt
+  { name: 'compact',  sz: 18, line: 225, pad: 10, box: 20, h2: 24, note: 16 },   //  9pt
+  { name: 'tight',    sz: 16, line: 200, pad: 5,  box: 18, h2: 22, note: 15 },   //  8pt
+  { name: 'smallest', sz: 15, line: 188, pad: 5,  box: 17, h2: 21, note: 14 },   //  7.5pt
 ];
 
 // ---- Height estimate --------------------------------------------------------
 // Points of body height a sheet needs at density d, from the same rows sheetChildren
-// builds. Long tasks wrap, so each cell's line count is a greedy word wrap at an average
-// IBM Plex Sans Condensed character width. Calibrated against Word renders on 2026-10-23,
-// the estimate landed within about 5pt of Word on full service days, either way, so a
-// sheet must fit with FIT_MARGIN to spare.
+// builds. Long tasks wrap, so each cell's line count is a greedy word wrap the way Word
+// does it. Calibrated against Word renders on 2026-10-23, the estimate landed within about
+// 5pt of Word on full service days, either way, so a sheet must fit with FIT_MARGIN to
+// spare.
 const BODY_PT = (11 - 0.5 - 0.7) * 72;   // letter page minus top and bottom margins
 const FIT_MARGIN = 8;
-const CHAR_EM = 0.40;
+// The wrap measures each word with IBM Plex Sans Condensed's own glyph widths, in
+// thousandths of an em: characters 32-126 (space to ~), then PLEX_EXTRA, Regular and Bold.
+// Until 2026-12-07 it used one average width (0.40 em) for every character. Title Case
+// item names run about 0.44 em, so Word wrapped "Chocolate Chip Skillet Cookie, Homemade
+// Hot Fudge" where the average said it fit, and a timeline estimated at 696.8 of 697.6 pt
+// printed a second page. Measured from the installed fonts (PyMuPDF glyph_advance); on
+// that page they matched every one of Word's wraps.
+const PLEX_REGULAR = [212,258,382,637,538,837,626,220,302,302,414,540,248,360,248,349,540,540,540,540,540,540,540,540,540,540,258,258,540,540,540,431,803,579,589,561,607,526,505,627,637,362,462,574,453,730,637,638,548,638,578,525,516,611,549,808,555,534,524,286,349,286,540,508,540,483,524,454,524,495,294,477,513,228,228,477,247,787,513,504,524,524,332,439,318,513,445,698,459,451,421,310,288,310,540];
+const PLEX_BOLD = [212,292,452,561,535,884,652,244,304,304,556,540,284,360,284,422,540,540,540,540,540,540,540,540,540,540,304,304,540,540,540,452,814,618,602,589,630,549,528,646,654,397,506,630,480,738,654,642,595,642,610,556,527,630,598,884,612,579,546,302,422,302,540,500,540,516,550,468,550,508,341,499,540,262,266,524,277,808,540,508,550,550,367,455,342,540,490,756,501,496,466,338,370,338,540];
+const PLEX_EXTRA = { '°': [422, 422], 'é': [495, 508], 'è': [495, 508], 'ê': [495, 508],
+  'ë': [495, 508], 'à': [483, 516], 'â': [483, 516], 'ç': [454, 467], 'ñ': [513, 540],
+  'í': [228, 262], 'ó': [504, 508], 'ú': [513, 540], 'ü': [513, 540], 'ö': [504, 508],
+  'ä': [483, 516], 'É': [526, 549], '½': [760, 760], '¼': [732, 740], '¾': [722, 730],
+  '’': [248, 284], '‘': [248, 284], '“': [431, 499], '”': [431, 499], '–': [528, 528],
+  '—': [702, 702], '×': [540, 540] };
+const PLEX_OTHER = [640, 660];   // anything else: wider than any letter but M and W, to be safe
+const charWidth = (ch, bold) => {
+  const c = ch.charCodeAt(0);
+  if (c >= 32 && c <= 126) return (bold ? PLEX_BOLD : PLEX_REGULAR)[c - 32];
+  return (PLEX_EXTRA[ch] || PLEX_OTHER)[bold ? 1 : 0];
+};
+const textWidthPt = (s, pt, bold) => { let w = 0; for (const ch of s) w += charWidth(ch, bold); return w * pt / 1000; };
 
 // Without `docx` only the schedule is built (doc is null), which is how the web app reads
 // a day's tasks for its on-screen sheet. `only` (YYYY-MM-DD) limits the documents to that
@@ -325,7 +349,13 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   // ends with its dinners. The daily tasks, added below, carry no date. The check-off key
   // was taken from the text before this, so ticks made earlier still hold. Two parties on
   // one night get the same words, so their shared timeline rows still merge.
-  for (const r of rows) if (!r.batch) r.text += ` (for ${shortDate(r.svc.date)})`;
+  // On the Service Timeline a row for that night's dinner carries no date of its own: the
+  // date shows once, in the Task column header (Chef, 2026-12-07, Option 1). The same date
+  // on all 40 rows of a full service night put 1,377 of 140,000 single-dinner timelines
+  // onto a second page. A timed row for another night's dinner (an offset past midnight)
+  // keeps its date. Past Due and Advance Prep keep the date on every row.
+  const tonightsTimed = (r) => r.kind === 'timed' && ymd(r.date) === r.svc.key;
+  for (const r of rows) if (!r.batch && !tonightsTimed(r)) r.text += ` (for ${shortDate(r.svc.date)})`;
 
   // Anything that should already have happened goes to the top of today's sheet, unless it
   // was ticked off before today: those are done and drop off. One ticked today stays on
@@ -402,10 +432,14 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
 
   const sheets = sheetKeys.map((key) => {
     const list = byDate.get(key);
+    const tonight = services.filter(s => s.key === key);
     return {
       key,
       date: parseYMD(key),
-      tonight: services.filter(s => s.key === key),
+      tonight,
+      // The Service Timeline's Task column header names tonight's dinner date once, for
+      // the rows that carry none (above). Shared by the .docx and the web app's sheet.
+      timelineTaskHead: tonight.length ? `Task (for ${shortDate(parseYMD(key))})` : 'Task',
       daily: list.filter(r => r.kind === 'daily').sort((a, b) => a.order - b.order),
       pastDue: groupByService(list.filter(r => r.kind === 'pastdue')),
       advance: groupByService(list.filter(r => r.kind === 'advance')),
@@ -631,13 +665,14 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
 
   // The Service Timeline: the header, then one table of the day's clock-time tasks. A
   // timed task can roll to the day before its dinner (an offset past midnight), so a
-  // timeline day may have no dinner of its own; each task's date suffix names its dinner.
+  // timeline day may have no dinner of its own. A row for tonight's dinner takes its date
+  // from the Task column header; a row for any other dinner names its own.
   const TIMELINE_GAP = 120;
   const timelineChildren = (sheet, first) => {
     const out = sheetHead(sheet, first, 'Service Timeline', 'No dinner service tonight. Each task names its dinner.', TIMELINE_GAP);
     const body = sheet.timed.map((r, i) => {
       const fill = i % 2 === 1 ? LIGHT : null;
-      const who = r.components.join(', ');   // the task text names the dinner
+      const who = r.components.join(', ');   // the header or the task text names the dinner
       return new TableRow({ cantSplit: true, children: [
         boxCell(fill, r.done),
         textCell(clock(r.minute), TIME_COLS[1], fill, { bold: true }),
@@ -645,18 +680,22 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
         textCell(r.text, TIME_COLS[3], fill),
       ] });
     });
-    out.push(table(TIME_COLS, [CHECK_CHAR, 'Time', 'Item', 'Task'], body));
+    out.push(table(TIME_COLS, [CHECK_CHAR, 'Time', 'Item', sheet.timelineTaskHead], body));
     return out;   // no spacer after the table, as on the prep list
   };
 
   // ---- Height estimate (constants above) --------------------------------------
-  const wrapLines = (text, colDxa, d) => {
-    const perLine = Math.max(8, Math.floor(((colDxa - 200) / 20) / (CHAR_EM * d.sz / 2)));
+  // Lines a cell's text takes in a column `colDxa` wide (less the 100-twip cell margin on
+  // each side): words go on a line while they fit, the spaces between them counted at their
+  // own width (the Tonight line's "   |   " keeps all three).
+  const wrapLines = (text, colDxa, d, bold = false) => {
+    const room = (colDxa - 200) / 20, pt = d.sz / 2, space = textWidthPt(' ', pt, bold);
     let lines = 1, cur = 0;
-    for (const w of String(text).split(/\s+/)) {
-      if (!cur) cur = w.length;
-      else if (cur + 1 + w.length <= perLine) cur += 1 + w.length;
-      else { lines++; cur = w.length; }
+    for (const [, gap, word] of String(text).matchAll(/(\s*)(\S+)/g)) {
+      const w = textWidthPt(word, pt, bold);
+      if (!cur) cur = w;
+      else if (cur + gap.length * space + w <= room) cur += gap.length * space + w;
+      else { lines++; cur = w; }
     }
     return lines;
   };
@@ -665,22 +704,25 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     const rowPt = (lines) => lines * d.line / 20 + 2 * d.pad / 20 + 0.5;
     const textLine = d.sz / 2 * 1.3 + 1.5;
     const h2Pt = d.h2 / 2 * 1.35 + 8.5;
-    const rowsPt = (cols, cells) => rowPt(Math.max(...cells.map((t, i) => wrapLines(t, cols[i + 1], d))));
-    // Each dinner tonight takes its "Tonight" line (which can wrap) plus the course line.
-    const tonightLines = sheet.tonight.reduce((n, s) => n + wrapLines(`Tonight: ${tonightText(s)}`, W, d) + 1, 0);
+    // `boldFirst`: the first cell prints bold (the timeline's Time, Past Due's Was Due).
+    const rowsPt = (cols, cells, boldFirst = false) =>
+      rowPt(Math.max(...cells.map((t, i) => wrapLines(t, cols[i + 1], d, boldFirst && i === 0))));
+    // Each dinner tonight takes its "Tonight" line (bold, and it can wrap) plus the course line.
+    const tonightLines = sheet.tonight.reduce((n, s) => n + wrapLines(`Tonight: ${tonightText(s)}`, W, d, true) + 1, 0);
     let h = 39 + 36 + (sheet.tonight.length ? tonightLines : 1) * textLine + 2;
     if (part === 'timeline') {
       h += (TIMELINE_GAP - 40) / 20 + rowPt(1);
-      for (const r of sheet.timed) h += rowsPt(TIME_COLS, [clock(r.minute), r.components.join(', '), r.text]);
+      for (const r of sheet.timed) h += rowsPt(TIME_COLS, [clock(r.minute), r.components.join(', '), r.text], true);
       return h;
     }
-    const grouped = (groups, cols, cellsOf) => {
+    const grouped = (groups, cols, cellsOf, boldFirst) => {
       let t = rowPt(1);
-      for (const [svc, list] of groups) { t += rowPt(wrapLines(bandText(svc).join(''), W, d)); for (const r of list) t += rowsPt(cols, cellsOf(r)); }
+      // A band is part bold ("For Tue 11/24 dinner"), part regular; measured all bold, to be safe.
+      for (const [svc, list] of groups) { t += rowPt(wrapLines(bandText(svc).join(''), W, d, true)); for (const r of list) t += rowsPt(cols, cellsOf(r), boldFirst); }
       return t;
     };
     if (sheet.daily.length) { h += h2Pt + rowPt(1); for (const r of sheet.daily) h += rowsPt(ADV_COLS, [r.component, r.text]); }
-    if (sheet.pastDue.length) h += h2Pt + textLine + 3 + grouped(sheet.pastDue, PAST_COLS, r => [shortDate(r.dueDate), r.component, r.text]);
+    if (sheet.pastDue.length) h += h2Pt + textLine + 3 + grouped(sheet.pastDue, PAST_COLS, r => [shortDate(r.dueDate), r.component, r.text], true);
     if (sheet.advance.length) h += h2Pt + grouped(sheet.advance, ADV_COLS, r => [r.component, r.text]);
     return h;
   };

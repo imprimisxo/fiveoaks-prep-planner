@@ -876,7 +876,7 @@ details.past .tickets { margin-top: 10px; }
   };
   // The Service Timeline's one table: no section heading, the sheet's title names it.
   const timelineTable = (sheet, rowTag, tickCell) => !sheet.timed.length ? '' : `<div class="table-scroll"><table>
-        <thead><tr><th aria-label="Done"></th><th>Time</th><th>Item</th><th>Task</th></tr></thead>
+        <thead><tr><th aria-label="Done"></th><th>Time</th><th>Item</th><th>${esc(sheet.timelineTaskHead || 'Task')}</th></tr></thead>
         <tbody>${sheet.timed.map((r, i) => `${rowTag(r, i)}${tickCell(r)}<td class="time">${esc(P.clock(r.minute))}</td>
           <td class="item">${esc(r.components.join(', '))}</td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div>`;
 
