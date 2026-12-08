@@ -480,7 +480,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 56 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 57 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -930,6 +930,18 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     and salted, and the basil folded in at -15 minutes; plated and served at -5 minutes.
     The SOP's 7 event-day rows merged to 5, each timed task 45 characters or less:
     4,375 single-dinner menus, heaviest 697.0 pt, no spill.
+    The Pepper Jack Beer Cheese ("Beer Cheese") joined the Non-duck group on 2026-12-08
+    from FiveOaks_SOP_Pepper_Jack_Beer_Cheese (Chef approved it and said publish the
+    same day): the source's batch of 908 g Pepper Jack, 322 g lager or wheat beer, and
+    22.7 g sodium citrate (about 1,245 g, 60 g a guest), served warm as 2 shared boards,
+    1 per 6 guests, each a preheated crock of 360 g with 36 store-bought soft pretzel
+    bites; about 500 g stays in the pot for refreshes. Sodium citrate, pretzel bites,
+    and crocks checked at -7 days; cheese grated, weighed, and chilled at -1 day; cheese
+    out at -1 hour; beer cheese made at -45 minutes; water bath at 145-150°F and oven on
+    at -25 minutes; pretzel bites in and crocks heated at -15 minutes; probed, filled,
+    and boards built at -5 minutes; boards out at 0 hours, crocks refreshed as they
+    thicken, back in 2 hours. Its 8 rows, each timed task 45 characters or less: 4,375
+    single-dinner menus, heaviest 467.1 pt, no spill.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
