@@ -8,10 +8,13 @@
   },
   "_service_times_note": "Chef's times (2026-10-22): appetizers 6 PM, salad or soup 7 PM, entrees 7:30 PM, dessert 8 PM. Entrees were 7 PM and dessert 7:30 PM until the Salad or Soup course was added.",
   "daily_tasks": [
-    { "item": "Sourdough Starter", "task": "Feed sourdough starter" }
+    {
+      "item": "Sourdough Starter",
+      "task": "Feed sourdough starter"
+    }
   ],
   "_daily_tasks_note": "Chef, 2026-11-14: \"Feed sourdough starter\" is the first task on every day's sheet, every day from today through the last booked dinner, including days with no other prep (Chef's pick; FiveOaks_SOP_Sourdough_Starter feeds the mother every 24 hours at room temperature). A daily task never goes past due: a missed day does not carry over. Each entry: item (the Item column) and task.",
-  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP. The Creole Hummus joined the Non-duck group on 2026-11-29 (2 shared boards with toasted pita and crudités). The Crawfish, Spinach & Artichoke Bread joined the Non-duck group the same day (12 plates of 2 pieces). The Bacon-Wrapped Quail Bites with Jalapeño joined the Non-duck group on 2026-12-03 (24 passed breasts with comeback sauce and cilantro lime crema). The Puffed Parmesan Crostini joined the Non-duck group on 2026-12-07 (24 passed, 2 a guest).",
+  "_appetizers_note": "Chef's appetizer course of 2026-10-25, served at 6 PM (course 'appetizers'). Each dinner takes one Duck and one Non-duck appetizer, or none of either (request fields appetizer_duck and appetizer_nonduck). Every task comes from the dish's html SOP in /Users/cheflance/Five_Oaks/SOP (reports/SOP Prep Activities by Dish.md in the Five Oaks workspace), with Chef's 10/25 calls: pizza and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at -21 days. Non-duck appetizers will be added later; the Wild Mushroom & Gruyère Tart joined the 3 Cheese Spinach Dip on 2026-10-26, the Southern Fried Catfish Bites on 2026-10-30, the Mushroom & Cheese Arancini the same day, the Crispy Wonton Cups with Sausage & Cheddar on 2026-11-05, the Rustic Eggplant Caponata Crostini the same day, the Curried Sausage Puff Pastry Bites the same day, and the Lemon Shrimp Cheesecake Tartlets the same day. On 2026-11-06 the Sweet Potato Sushi Rolls with Cured Smoked Duck became the first Duck appetizer added after the book's 23. The Blackened Ahi Tuna & Sweet Potato Sushi Rolls joined the Non-duck group the same day. The Sweet & Spicy Kielbasa Bites joined the Non-duck group the same day. The Southwest Savory Cheesecake Squares joined the Non-duck group the same day. The Crab Puff Pastry Napoleons joined the Non-duck group the same day. The Caramelized Onion Baked Brie Crostini joined the Non-duck group the same day. The Leek & Walnut Tartlets with Fontina or Brie joined the Non-duck group the same day. The Nest Egg (Coddled Egg, Smoked Butter & Mushrooms) joined the Non-duck group on 2026-11-08. The Louisiana Boudin Scotch Eggs joined the Non-duck group on 2026-11-09. The White Castle-Style Sliders and the Hummus Tortilla Cups joined the Non-duck group the same day. The Shrimp Toast joined the Non-duck group on 2026-11-10. The Crispy Air-Fried Smashed Potatoes joined the Non-duck group the same day. The Homemade Hummus with Grilled Vegetables & Pita joined the Non-duck group the same day. The Shrimp & Crab Dip joined the Non-duck group on 2026-11-11. The Hushpuppies joined the Non-duck group on 2026-11-13 (SOP in Side Dishes, like the Mushroom & Cheese Arancini). The Fried Oysters with Louisiana Creole Rémoulade joined the Non-duck group on 2026-11-26: purchased frozen breaded oysters with no SOP, so their rows are the ones Chef approved as a preview; the rémoulade rows come from its SOP. The Creole Hummus joined the Non-duck group on 2026-11-29 (2 shared boards with toasted pita and crudités). The Crawfish, Spinach & Artichoke Bread joined the Non-duck group the same day (12 plates of 2 pieces). The Bacon-Wrapped Quail Bites with Jalapeño joined the Non-duck group on 2026-12-03 (24 passed breasts with comeback sauce and cilantro lime crema). The Puffed Parmesan Crostini joined the Non-duck group on 2026-12-07 (24 passed, 2 a guest). The Lacto-Fermented Tomato Bruschetta joined the Non-duck group on 2026-12-07 (12 plated, tomatoes fermented from -14 days).",
   "appetizers": {
     "asian-grilled-duck": {
       "category": "duck",
@@ -457,6 +460,14 @@
       "short": "Parmesan Crostini",
       "components": [
         "Puffed Parmesan Crostini"
+      ]
+    },
+    "lacto-fermented-tomato-bruschetta": {
+      "category": "non-duck",
+      "name": "Lacto-Fermented Tomato Bruschetta",
+      "short": "Bruschetta",
+      "components": [
+        "Lacto-Fermented Tomato Bruschetta"
       ]
     }
   },
@@ -1630,6 +1641,20 @@
         "-20 minutes, whip whites; fold; pipe 10 g each; Parmesan",
         "-10 minutes, bake 5-8 min to 160°F; chives; 2 platters",
         "0 hours, pass all 24 within 5 min of the oven"
+      ]
+    },
+    "Lacto-Fermented Tomato Bruschetta": {
+      "course": "appetizers",
+      "_note": "Added 2026-12-07 from FiveOaks_SOP_Lacto_Fermented_Tomato_Bruschetta (SOP/Appetizers/Non-Duck Appetizers, written 2026-12-05), on the SOP's Step 1 timeline; Chef approved the SOP and said publish. Source weights kept: 12 large bruschetta, 1 per guest on a small plate, each a grilled 3/4 in sourdough slice (the house Sourdough Batard or a store-bought artisan loaf, 480 g for 12) with about 59 g topping (75% lacto-fermented and 25% fresh cherry tomatoes, roasted garlic, shallot, olive oil, basil), 3 g Parmigiano-Reggiano, micro basil, and finishing oil, with optional balsamic glaze dots beside. 600 g heirloom cherry tomatoes salted at 2.5% and jarred under an airlock at -14 days (the SOP allows -10 at the latest), fermented at 68-72°F with a daily pH reading; done at about -7 days when the ferment is active and the pH reads 4.1 or below on 2 readings 24 hours apart within 0.1, then into the cooler at 34-38°F (4-week use-by); garlic roasted and the fresh produce, Parmigiano, glaze, and bread checked at -1 day; bread sliced (14, keep 12) and wrapped airtight the event morning, at -8 hours here; pH rechecked and the topping drained, chopped, mixed without basil, and chilled at -1 1/2 hours; gas grill on medium-high (or oven 425°F), Parmigiano shaved, micro basil picked, 12 plates set, and bread oiled at -45 minutes (the SOP's -45 and -30 minute rows in one); bread grilled 2-3 minutes a side, garlic-rubbed, and salted, and the basil folded into the topping at -15 minutes (the SOP's -15 and -8 minute rows in one); plated and served at -5 minutes. The SOP's 7 event-day rows (every one separate) swept to 715.8 pt with 4 sheets that may spill on 4,375 single-dinner menus before the 12/07 page-fit change; the 5 merged rows: 4,375 single-dinner menus after the 12/07 page-fit change, heaviest 697.0 of 697.6 pt, no spill. A ferment that fails its pH test is never served; the fallback is Chef's call.",
+      "tasks": [
+        "-14 days, salt and jar cherry tomatoes; ferment 68-72°F, pH daily",
+        "-7 days, pH 4.1 or below and steady? Jar to the cooler",
+        "-1 days, roast garlic per SOP; check tomatoes, basil, Parm, loaf",
+        "-8 hours, slice bread, 14 x 3/4 in; wrap airtight",
+        "-1 1/2 hours, pH check; drain, chop, mix topping; chill",
+        "-45 minutes, grill on; shave Parm, 12 plates; oil bread",
+        "-15 minutes, grill bread; garlic rub, salt; basil in",
+        "-5 minutes, plate 12 and serve at once"
       ]
     }
   }
