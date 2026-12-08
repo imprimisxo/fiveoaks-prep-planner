@@ -3,11 +3,10 @@ name: fiveoaks-prep-list
 description: >
   Build dated, printable Five Oaks Duck Lodge prep lists from a dinner booking. Given the
   service date(s), guest count, salad or soup, entree meal (#1-#5) and dessert, it back-schedules every
-  component task (thaw, cut, dry brine, sous vide, sauces, desserts) from Chef's day and hour
-  offsets onto one check-off sheet per prep day, with each night's clock-time tasks on a
-  separate Service Timeline. Tasks from different nights of a stay that land on the same day
-  share that day's sheet. Output is two Five Oaks branded .docx files (the prep list and the
-  Service Timeline) plus print PDFs. Use whenever the user asks for a Five Oaks prep list, prep schedule, prep
+  component task (thaw, cut, dry brine, sous vide, sauces, desserts) from Chef's day
+  offsets onto one check-off sheet per prep day. Tasks from different nights of a stay that
+  land on the same day share that day's sheet. Output is a Five Oaks branded .docx prep
+  list plus a print PDF. Use whenever the user asks for a Five Oaks prep list, prep schedule, prep
   sheets, prep calendar, or "what do we need to prep" for a lodge dinner, hunting party, or
   group stay, including short asks that give a date, a guest count, and a meal number or
   dessert, or "we have a group Fri-Sun, build the prep sheets". Also use when Chef just
@@ -37,7 +36,7 @@ say "per SOP"; those SOPs live in `/Users/cheflance/Five_Oaks/SOP/`.
 | Path | What it is |
 |---|---|
 | `data/menu.json` | The source of truth: service times, meals, desserts, and each component's tasks in Chef's own wording |
-| `scripts/build_prep_list.js` | Command line generator: reads the request, writes the prep list and Service Timeline .docx files, prints the full schedule as text |
+| `scripts/build_prep_list.js` | Command line generator: reads the request, writes the prep list .docx, prints the full schedule as text |
 | `scripts/prep_core.js` | The scheduling and document code itself, shared by the generator and the web app |
 | `scripts/render_docx.sh` | Renders a .docx through Microsoft Word to PDF and page PNGs |
 | `scripts/stage_webapp.sh` | Gathers the web app and the files it loads into one folder for publishing |
@@ -162,9 +161,8 @@ NODE_PATH=<scratchpad>/node/node_modules node ~/.claude/skills/fiveoaks-prep-lis
 ```
 
 It writes `/Users/cheflance/Five_Oaks/Prep Lists/FiveOaks_Prep_List_<first date>[_to_<last date>][_<Label>].docx`
-and, beside it, `FiveOaks_Service_Timeline_<same dates and label>.docx`. Add `--out <path>` to
-write somewhere else while testing; the timeline then takes that name plus
-`_Service_Timeline`. Each `WROTE` line gives that file's sheet and checkbox counts.
+Add `--out <path>` to write somewhere else while testing. The `WROTE` line gives the sheet
+and checkbox counts.
 
 **Read the printed schedule before going further.** It lists every sheet and every task.
 Check it against what the user asked: the right nights, meals, and desserts, and guest
@@ -188,20 +186,15 @@ These are the rules the generator applies. Know them so you can explain a sheet 
 
 - **Day offsets** (`-4 days, ...`) are advance prep. The task lands on that calendar day with
   no clock time, in the **Advance Prep** table, under a band naming the dinner it's for.
-- **Hour and minute offsets** (`-3 hours`, `-4 ½ hours`, `-1/2 hours`, `-15 minutes`) go on
-  the **Service Timeline**, counted back from that component's course time. `0 hours` and
-  `0 days` both mean the course time itself.
-- **The Service Timeline is its own document** (Chef, 2026-11-20: "Remove the service
-  timeline from the daily prep list. create a separate document for that."). The prep list
-  carries Every Day, Past Due and Advance Prep; the timeline is a second .docx with one sheet
-  per day that has timed tasks: the logo, "Service Timeline: <date>", the same Tonight and
-  course-times lines and sign-off, then the Time / Item / Task table, its Task header
-  naming tonight's dinner date, "Task (for Tue 12/29)" (below). On the page each day
-  has a View and a Download button for each. The Advance Prep note still names the time the
-  timeline starts. Each document picks its own print density, so a service day's prep list
-  no longer shrinks to fit its timeline. `build()` returns `doc` (prep list) and
-  `timelineDoc`, `stem` and `timelineStem`, and per sheet `timelineFit` (density, estimate,
-  maySpill; null on a day with no timed rows).
+- **Hour and minute offsets print nowhere** (Chef, 2026-12-08: "drop the service timeline
+  completely"). `-3 hours`, `-4 ½ hours`, `-1/2 hours`, `-15 minutes`, `0 hours` and
+  `0 days` are day-of service tasks. They printed on the prep list until 2026-11-20, then
+  on a separate Service Timeline .docx, and now not at all: `build()` skips them,
+  so they make no row, no Past Due line and no check-off. They stay in `menu.json` in Chef's
+  wording (330 task lines in 83 components on 12/08), and the menu page's lead line
+  ("Day-of prep, from 8 ½ hours before") still reads them. A dinner night's sheet can be
+  down to the starter feeding. To bring the timeline back, restore it from git: `dfb60cf`
+  is the last commit that had it (date shown once in the Task header, 7.5 pt fit).
 - **Course times** come from `service_times` in `menu.json`: appetizers 6:00 PM, salad or
   soup 7:00 PM, dinner (entrees) 7:30 PM, dessert 8:00 PM. Each component keys off its own
   `course`. The course-times line under "Tonight" lists only the courses that have prep
@@ -213,29 +206,17 @@ These are the rules the generator applies. Know them so you can explain a sheet 
   prep carries just those. Each sheet starts on a new page with the logo, so one day can be
   pulled off the packet and posted.
 - **Every task ends with its dinner's date** (Chef, 2026-11-15), as "(for Tue 11/24)",
-  on screen and in the Word files, in Past Due, Advance Prep and the Service Timeline. Daily
+  on screen and in the Word file, in Past Due and Advance Prep. Daily
   tasks get none. A batch row already ends with its dinners ("double batch for Smith 11/24 +
   Jones 11/25") and gets nothing more. The date goes on after the check-off key is taken,
   so a menu.json task never needs a date in it and earlier ticks still hold. The shorter
   form, not "(for Tue 11/24 dinner)", keeps more days to one printed page.
-- **On the Service Timeline, tonight's date shows once** (Chef, 2026-12-07, picking
-  Option 1 of the page-fit options). A timeline row for that night's dinner carries no
-  "(for Tue 12/29)"; the Task column header reads "Task (for Tue 12/29)" instead, in the
-  Word file and on screen (`sheet.timelineTaskHead`). A timeline row for any other night's
-  dinner (an offset past midnight) keeps its own date, and so does every Past Due and
-  Advance Prep row. The same date on all 40 rows of a full service night was what put
-  timelines over one page: a 12/07 sweep of all 140,000 single-dinner menus had 1,377
-  timelines that might spill before this, none after.
 - **Daily tasks open every sheet.** `daily_tasks` in `menu.json` (Chef, 2026-11-14: "Feed
   sourdough starter", the first task each day; the Sourdough Starter SOP feeds the mother
   every 24 hours) print under **Every Day**, ahead of Past Due. A daily task is never past
   due: a missed day doesn't carry over. Report lines read `daily <item>: <task>`.
 - **Overlapping nights share a sheet.** On the Friday of a Fri-Sun stay, Friday's prep list
-  carries the advance prep due that day for Saturday and Sunday, each under its own band,
-  and Friday's Service Timeline carries that night's timed tasks. Two parties on one night
-  share one timeline.
-- **Identical timeline lines merge.** "Plate and serve" at 7:30 PM for four components
-  prints once, naming all four, so there's one box to check rather than four.
+  carries the advance prep due that day for Saturday and Sunday, each under its own band.
 - **Past-due work moves to today.** If a booking comes in late, any task dated before
   today goes to the top of today's sheet under **Past Due: Do First**, with its original
   date. A cheesecake ordered for four days out can't be baked seven days out. When the
@@ -267,7 +248,6 @@ Expected results:
 - `logos` equals that file's sheet count on its `WROTE` line, and `page breaks` is one fewer.
 - `boxes` equals that file's checkbox count.
 
-Run it on both files, the prep list and the Service Timeline.
 - `footer tab: True` and `NUMPAGES: 1`.
 - `tan-as-text: 0` and `dashes: 0`.
 
@@ -281,8 +261,7 @@ On the PNGs, confirm these things:
 
 - Each sheet starts on its own page with the logo once at the top.
 - The tables span the full column, and every task row has a green box.
-- A Service Timeline sheet fits on one page, or the report marked it `MAY SPILL`.
-- The prep list has no Service Timeline section.
+- Each sheet fits on one page, or the report marked it `MAY SPILL`.
 - There is no blank trailing page.
 
 **Every day on one page.** Chef chose this on 2026-10-23, even if heavy days get smaller
@@ -291,13 +270,12 @@ uses the largest density that fits:
 
 - 10pt (`normal`) is the default.
 - 9pt (`compact`) and 8pt (`tight`) are used only on the days that need them.
-- 7.5pt (`smallest`) only when 8pt won't fit (Chef, 2026-12-07, with the timeline date
-  shown once, above). In the 12/07 sweep, 262 of 140,000 single-dinner timelines used it;
-  no single-dinner prep list needs it.
+- 7.5pt (`smallest`) only when 8pt won't fit (Chef, 2026-12-07, added for the Service
+  Timeline, dropped 12/08). No single-dinner prep list needs it; a long multi-dinner day
+  might.
 
 The printed schedule shows the choice on each day's line, for example
-`[compact, est 685 of 706 pt]`, then the Service Timeline's own on a service day, for example
-`timeline [tight, est 609 of 706 pt]`.
+`[compact, est 685 of 706 pt]`.
 
 The estimate was calibrated against Word renders on 2026-10-23. A five-night run with a
 salad or soup, entree, and dessert every night put its two fullest days at 9pt, and they
@@ -306,9 +284,10 @@ measured within about 5pt of the estimate. A sheet must fit with an 8pt margin t
 
 The wrap measures each word with IBM Plex Sans Condensed's own glyph widths (`PLEX_REGULAR`,
 `PLEX_BOLD` in `prep_core.js`) since 2026-12-07. Before, it used one average width (0.40 em)
-for every letter, and Title Case item names run wider: a timeline estimated at 696.8 of
+for every letter, and Title Case item names run wider: a Service Timeline (dropped
+2026-12-08) estimated at 696.8 of
 697.6 pt wrapped "Chocolate Chip Skillet Cookie, Homemade Hot Fudge" twice in Word and put
-its last row on a second page. With the glyph widths, the heaviest single-dinner timeline
+its last row on a second page. With the glyph widths, the heaviest single-dinner timeline then
 at each size rendered through Word on one page, and the estimate ran a little high every
 time (safe side):
 
@@ -319,10 +298,10 @@ time (safe side):
 | 8pt, 41 rows | 696.8 pt | 685.0 pt | 20.6 pt |
 | 7.5pt, 42 rows | 682.3 pt | 670.2 pt | 35.4 pt |
 
-- **`MAY SPILL` on a day:** it doesn't fit even at 7.5pt. In the 12/07 sweep of all 140,000
-  single-dinner menus (today 12/01, dinner Tue 12/29), no prep list or timeline may spill.
-  Two parties on one night can still spill the timeline. Mention it in the delivery
-  message. The header row repeats on the second page, so it's usable.
+- **`MAY SPILL` on a day:** it doesn't fit even at 7.5pt. In the 12/08 sweep of all 144,375
+  single-dinner menus (today 12/01, dinner Tue 12/29), every prep list fit at 10pt, worst
+  625.1 of 697.6 pt, none may spill. If one does, mention it in the delivery message. The
+  header row repeats on the second page, so it's usable.
 - **A render that spills on a day the estimate cleared:** the estimator is off. Check the
   wrapped cells against Word first (a character missing from `PLEX_EXTRA` is counted wide),
   then raise `FIT_MARGIN` rather than shrinking the 10pt default.
@@ -344,17 +323,17 @@ Things not to undo, each one bought back page space:
 
 ## Step 5: Deliver
 
-1. Copy `_render/render.pdf` next to each .docx with the same stem
-   (`FiveOaks_Prep_List_..._.pdf`, `FiveOaks_Service_Timeline_..._.pdf`). The PDF is what
+1. Copy `_render/render.pdf` next to the .docx with the same stem
+   (`FiveOaks_Prep_List_..._.pdf`). The PDF is what
    prints the same from a phone or iPad, with the brand fonts baked in. Then delete the
    `_render` folder.
-2. Open both .docx files in Word for Chef.
+2. Open the .docx in Word for Chef.
 3. Reply briefly:
    - Any past-due lines first, with what they mean for the menu.
    - The sheet dates, each with its task count.
    - Any assumption you made, such as a resolved date or a meal you mapped from a dish name.
-   - Anything on the sheets that looks off to you, such as two tasks that clash at the
-     same time. Ask Chef about it rather than editing the menu yourself.
+   - Anything on the sheets that looks off to you. Ask Chef about it rather than editing
+     the menu yourself.
 
 ## Web app
 
@@ -398,12 +377,10 @@ was slow. The artifact still works.
   that return.
 - **Prep List** (Chef's change, 2026-10-23): a calendar field picks the prep day
   (today by default, no past days) and chips list every day that has prep. Pressing
-  **Prep List** shows that day's task counts and a row of buttons per document.
+  **Prep List** shows that day's task counts and a row of buttons.
   **View Prep List** shows the day's sheet on screen, laid out like the printed one.
   **Download Prep List** saves the .docx for that one day, `FiveOaks_Prep_List_<date>.docx`.
-  On a day with timed tasks a second row has **View Service Timeline** and **Download
-  Service Timeline** (`FiveOaks_Service_Timeline_<date>.docx`); one sheet is open at a
-  time, and ticks work the same on both. Nothing downloads on its own. The schedule always covers every ticked upcoming dinner, so a day's sheet
+  Nothing downloads on its own. The schedule always covers every ticked upcoming dinner, so a day's sheet
   carries advance prep for later nights too. `build()` takes `only: "<date>"` for the
   one-day document, and without `docx` it returns the schedule alone (`doc` is null),
   which is what the on-screen sheet uses.
@@ -419,9 +396,7 @@ was slow. The artifact still works.
   brings the ticked rows back on screen, struck through, so one can be unticked later;
   the download always leaves them off. A day with everything ticked says "Everything for
   this day is checked off." and has nothing to download. A past-due task ticked before
-  today drops off Past Due for good. A
-  merged timeline row covering two parties saves to both dinners and is checked only when
-  both are. A batch row (cheesecake, hot fudge) saves to every dinner in the batch and
+  today drops off Past Due for good. A batch row (cheesecake, hot fudge) saves to every dinner in the batch and
   reads as done when any has it, so the tick survives the batch changing hands. A daily
   task (the starter feeding) saves to the nearest dinner still ahead that day and reads as
   done when any dinner still ahead has it, so no dinner collects a key for every day

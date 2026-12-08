@@ -22,7 +22,7 @@ const fail = (msg) => { throw new PrepError(msg); };
 // ==========================================================================
 
 // Dates are calendar days in local time. A Date is only ever built at local noon for day
-// math (immune to DST shifts) or at the service clock time for the timeline.
+// math (immune to DST shifts).
 const parseYMD = (s) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
   if (!m) fail(`date "${s}" is not YYYY-MM-DD`);
@@ -67,7 +67,7 @@ const parseTask = (line, where) => {
   const text = m[4].charAt(0).toUpperCase() + m[4].slice(1);
   if (unit.startsWith('day')) {
     if (!Number.isInteger(amount)) fail(`${where}: day offsets must be whole days ("${line}")`);
-    // "0 days" means on the service itself, so it belongs on the timeline at course time.
+    // "0 days" means on the service itself, at course time: a day-of task, like an hour offset.
     return amount === 0 ? { minutes: 0, text } : { days: sign * amount, text };
   }
   const minutes = Math.round(sign * amount * (unit.startsWith('h') ? 60 : 1));
@@ -115,15 +115,15 @@ const ADV_COLS = [COL_BOX, 2700, W - COL_BOX - 2700];                    // box 
 // Item is wide enough for "Homemade Sweetened Whipped Cream" on one line in Word's render
 // (3200 still wrapped it). Each wrap costs a row's height, and on cheesecake or bread
 // pudding nights it wraps three times, enough to push a service day onto a second page.
-const TIME_COLS = [COL_BOX, 1080, 3500, W - COL_BOX - 1080 - 3500];      // box | time | component | task
 const PAST_COLS = [COL_BOX, 1080, 3500, W - COL_BOX - 1080 - 3500];      // box | was due | component | task
 
 // ---- Density: every day on one page ----------------------------------------
 // Chef wants one sheet per day, even on heavy nights (a salad or soup, entree, and dessert
 // plus advance prep for later dinners). Each sheet uses the largest density whose
 // estimated height fits the page: 10pt normally, 9pt or 8pt only on the days that need
-// it, and 7.5pt only when 8pt won't fit (Chef, 2026-12-07; in a sweep of all 140,000
-// single-dinner menus that day, 262 Service Timelines needed it). Sizes are
+// it, and 7.5pt only when 8pt won't fit (Chef, 2026-12-07, for the Service Timeline,
+// dropped 2026-12-08; no single-dinner prep list needs it, a long multi-dinner day
+// might). Sizes are
 // half-points, line and pad are twips. Exact line heights: IBM Plex sets 10pt on a ~13pt
 // line, and the exact 12.5pt line saves about 1pt per table line.
 const DENSITIES = [
@@ -145,9 +145,9 @@ const FIT_MARGIN = 8;
 // thousandths of an em: characters 32-126 (space to ~), then PLEX_EXTRA, Regular and Bold.
 // Until 2026-12-07 it used one average width (0.40 em) for every character. Title Case
 // item names run about 0.44 em, so Word wrapped "Chocolate Chip Skillet Cookie, Homemade
-// Hot Fudge" where the average said it fit, and a timeline estimated at 696.8 of 697.6 pt
-// printed a second page. Measured from the installed fonts (PyMuPDF glyph_advance); on
-// that page they matched every one of Word's wraps.
+// Hot Fudge" where the average said it fit, and a Service Timeline (dropped 2026-12-08)
+// estimated at 696.8 of 697.6 pt printed a second page. Measured from the installed
+// fonts (PyMuPDF glyph_advance); on that page they matched every one of Word's wraps.
 const PLEX_REGULAR = [212,258,382,637,538,837,626,220,302,302,414,540,248,360,248,349,540,540,540,540,540,540,540,540,540,540,258,258,540,540,540,431,803,579,589,561,607,526,505,627,637,362,462,574,453,730,637,638,548,638,578,525,516,611,549,808,555,534,524,286,349,286,540,508,540,483,524,454,524,495,294,477,513,228,228,477,247,787,513,504,524,524,332,439,318,513,445,698,459,451,421,310,288,310,540];
 const PLEX_BOLD = [212,292,452,561,535,884,652,244,304,304,556,540,284,360,284,422,540,540,540,540,540,540,540,540,540,540,304,304,540,540,540,452,814,618,602,589,630,549,528,646,654,397,506,630,480,738,654,642,595,642,610,556,527,630,598,884,612,579,546,302,422,302,540,500,540,516,550,468,550,508,341,499,540,262,266,524,277,808,540,508,550,550,367,455,342,540,490,756,501,496,466,338,370,338,540];
 const PLEX_EXTRA = { '°': [422, 422], 'é': [495, 508], 'è': [495, 508], 'ê': [495, 508],
@@ -165,10 +165,10 @@ const charWidth = (ch, bold) => {
 const textWidthPt = (s, pt, bold) => { let w = 0; for (const ch of s) w += charWidth(ch, bold); return w * pt / 1000; };
 
 // Without `docx` only the schedule is built (doc is null), which is how the web app reads
-// a day's tasks for its on-screen sheet. `only` (YYYY-MM-DD) limits the documents to that
-// one prep day. Two documents come back (Chef, 2026-11-20): `doc` is the prep list (Every
-// Day, Past Due, Advance Prep) and `timelineDoc` is the Service Timeline, one sheet per day
-// that has timed tasks. Either is null when it has nothing to print.
+// a day's tasks for its on-screen sheet. `only` (YYYY-MM-DD) limits the document to that
+// one prep day. `doc` is the prep list (Every Day, Past Due, Advance Prep), null when it
+// has nothing to print. There is no Service Timeline (Chef, 2026-12-08), so day-of tasks
+// (hour and minute offsets, "0 days") are not scheduled; see the task loop below.
 function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, only = null }) {
   const {
     Document, Paragraph, TextRun, ImageRun, AlignmentType,
@@ -288,11 +288,10 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   }
 
   // Each row carries its check-off key, the day it was ticked (or null), and `tasks`, the
-  // (dinner, key) pairs a tick saves to: its own dinner, until mergeTimed folds rows
-  // together. A batch made once for several dinners saves to every one of them and reads
-  // as done when any has it, so the tick survives a dinner joining or leaving the batch, or
-  // another dinner taking over as the batch's first. The key uses the task text before the
-  // batch note for the same reason.
+  // (dinner, key) pairs a tick saves to: its own dinner. A batch made once for several
+  // dinners saves to every one of them and reads as done when any has it, so the tick
+  // survives a dinner joining or leaving the batch, or another dinner taking over as the
+  // batch's first. The key uses the task text before the batch note for the same reason.
   const tick = (svc, name, text, date, minute, row, batch = null) => {
     const id = taskKey(name, text, ymd(date), minute);
     const owners = batch || [svc];
@@ -300,34 +299,28 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     return { ...row, id, done, tasks: owners.map((u) => ({ ref: u.ref, id })) };
   };
 
-  // Every task becomes one row on exactly one dated sheet.
+  // Every task with a day offset becomes one row on exactly one dated sheet.
   //   kind 'advance' : day offset, any time that day
-  //   kind 'timed'   : hour or minute offset, at a clock time on the timeline
   //   kind 'daily'   : menu.json daily_tasks, first on every sheet (added after Past Due below)
+  // Hour and minute offsets (and "0 days") are day-of service tasks. They printed on the
+  // Service Timeline until Chef dropped it (2026-12-08: "drop the service timeline
+  // completely"). They stay in menu.json but go on no sheet, not even as past due.
   const rows = [];
   services.forEach((svc, si) => {
     svc.componentNames.forEach((name, ci) => {
       const comp = MENU.components[name];
-      const anchor = svc.times[comp.course];
-      if (anchor == null) fail(`component "${name}" has course "${comp.course}" with no service time`);
+      if (svc.times[comp.course] == null) fail(`component "${name}" has course "${comp.course}" with no service time`);
       const users = batchUsers[name];
       comp.tasks.forEach((line, ti) => {
         const t = parseTask(line, name);
+        if (t.days == null) return;   // a day-of task (above)
         const base = t.text;
         const order = si * 1e6 + ci * 1e3 + ti;
         const batched = users && ti < comp.batch_steps && t.days != null;
         if (batched && users[0] !== svc) return;   // made in the earliest dinner's batch
         if (batched) t.text += ` (${multWord(users.length)} batch for ${users.map(svcShort).join(' + ')})`;
-        if (t.days != null) {
-          const date = addDays(svc.date, t.days);
-          rows.push(tick(svc, name, base, date, null, { kind: 'advance', date, svc, component: name, text: t.text, order, batch: !!batched }, batched ? users : null));
-        } else {
-          // Offsets can cross midnight; let the clock time roll the date.
-          const total = anchor + t.minutes;
-          const dayShift = Math.floor(total / 1440);
-          const date = addDays(svc.date, dayShift), minute = total - dayShift * 1440;
-          rows.push(tick(svc, name, base, date, minute, { kind: 'timed', date, minute, svc, component: name, text: t.text, order }));
-        }
+        const date = addDays(svc.date, t.days);
+        rows.push(tick(svc, name, base, date, null, { kind: 'advance', date, svc, component: name, text: t.text, order, batch: !!batched }, batched ? users : null));
       });
     });
   });
@@ -343,19 +336,12 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   }
 
   // Every task ends with the date of the dinner it's for (Chef, 2026-11-15), so a row reads
-  // right on its own: past due, on the timeline, or out of its band. "(for Mon 11/16)", not
+  // right on its own: past due or out of its band. "(for Mon 11/16)", not
   // "(for Mon 11/16 dinner)": in 2,200 test sheets the longer form ran 531 days over one
   // printed page, the shorter 394 (287 before the date). A batch row already
   // ends with its dinners. The daily tasks, added below, carry no date. The check-off key
-  // was taken from the text before this, so ticks made earlier still hold. Two parties on
-  // one night get the same words, so their shared timeline rows still merge.
-  // On the Service Timeline a row for that night's dinner carries no date of its own: the
-  // date shows once, in the Task column header (Chef, 2026-12-07, Option 1). The same date
-  // on all 40 rows of a full service night put 1,377 of 140,000 single-dinner timelines
-  // onto a second page. A timed row for another night's dinner (an offset past midnight)
-  // keeps its date. Past Due and Advance Prep keep the date on every row.
-  const tonightsTimed = (r) => r.kind === 'timed' && ymd(r.date) === r.svc.key;
-  for (const r of rows) if (!r.batch && !tonightsTimed(r)) r.text += ` (for ${shortDate(r.svc.date)})`;
+  // was taken from the text before this, so ticks made earlier still hold.
+  for (const r of rows) if (!r.batch) r.text += ` (for ${shortDate(r.svc.date)})`;
 
   // Anything that should already have happened goes to the top of today's sheet, unless it
   // was ticked off before today: those are done and drop off. One ticked today stays on
@@ -397,30 +383,6 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   }
   const sheetKeys = [...byDate.keys()].sort();
 
-  // Same clock time + same instruction (e.g. "Plate and serve" at 7:00 PM) prints once and
-  // names every component it covers, instead of one checkbox per component.
-  const norm = (t) => t.toLowerCase().replace(/\b(a|an|the)\b/g, '').replace(/[^a-z0-9%]+/g, ' ').trim();
-  const mergeTimed = (list) => {
-    const out = [];
-    const seen = new Map();
-    for (const r of [...list].sort((a, b) => a.minute - b.minute || a.order - b.order)) {
-      const k = `${r.minute}|${r.svc.key}|${norm(r.text)}`;
-      if (seen.has(k)) {
-        // Two parties on one night can share a component; name it once.
-        const m = seen.get(k);
-        if (!m.components.includes(r.component)) m.components.push(r.component);
-        // One box for all of them: it's ticked only when every task under it is.
-        m.tasks.push(...r.tasks);
-        if (!r.done) m.done = null;
-        continue;
-      }
-      const row = { ...r, components: [r.component], tasks: [...r.tasks] };
-      seen.set(k, row);
-      out.push(row);
-    }
-    return out;
-  };
-
   const groupByService = (list) => {
     const groups = new Map();
     for (const r of [...list].sort((a, b) => a.svc.date - b.svc.date || a.order - b.order)) {
@@ -437,13 +399,9 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
       key,
       date: parseYMD(key),
       tonight,
-      // The Service Timeline's Task column header names tonight's dinner date once, for
-      // the rows that carry none (above). Shared by the .docx and the web app's sheet.
-      timelineTaskHead: tonight.length ? `Task (for ${shortDate(parseYMD(key))})` : 'Task',
       daily: list.filter(r => r.kind === 'daily').sort((a, b) => a.order - b.order),
       pastDue: groupByService(list.filter(r => r.kind === 'pastdue')),
       advance: groupByService(list.filter(r => r.kind === 'advance')),
-      timed: mergeTimed(list.filter(r => r.kind === 'timed')),
     };
   });
 
@@ -454,27 +412,21 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   const rowsOf = (g) => g.flatMap(([, l]) => l);
   const openOnly = (g) => g.map(([svc, l]) => [svc, l.filter((r) => !r.done)]).filter(([, l]) => l.length);
   for (const s of sheets) {
-    const past = rowsOf(s.pastDue), adv = rowsOf(s.advance), all = [...s.daily, ...past, ...adv, ...s.timed];
+    const past = rowsOf(s.pastDue), adv = rowsOf(s.advance), all = [...s.daily, ...past, ...adv];
     s.counts = {
       total: all.length,
       done: all.filter((r) => r.done).length,
       dailyOpen: s.daily.filter((r) => !r.done).length,
       pastDueOpen: past.filter((r) => !r.done).length,
       advanceOpen: adv.filter((r) => !r.done).length,
-      timedOpen: s.timed.filter((r) => !r.done).length,
-      timedTotal: s.timed.length,
-      timedDone: s.timed.filter((r) => r.done).length,
     };
     if (!REQ.show_done) {
       s.daily = s.daily.filter((r) => !r.done);
       s.pastDue = openOnly(s.pastDue);
       s.advance = openOnly(s.advance);
-      s.timed = s.timed.filter((r) => !r.done);
     }
   }
-  // The prep list and the Service Timeline print as separate documents (Chef, 2026-11-20).
   const hasPrepRows = (s) => s.daily.length + s.pastDue.length + s.advance.length > 0;
-  const hasTimeline = (s) => s.timed.length > 0;
 
   // ==========================================================================
   // TEMPLATE: Five Oaks house format
@@ -563,10 +515,9 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   };
 
   // ---- One dated sheet ------------------------------------------------------
-  // Both documents open a day the same way: the logo, the title, the Tonight lines and the
-  // sign-off. `gap` is the space under the last header line in twips: the prep list's first
-  // section heading brings its own, the timeline's table follows the header directly.
-  const sheetHead = (sheet, first, title, noDinner, gap) => {
+  // Every sheet opens the same way: the logo, the title, the Tonight lines and the sign-off.
+  // The first section heading brings its own space, so the last header line keeps 2pt.
+  const sheetHead = (sheet, first) => {
     const out = [];
 
     // Logo opens every sheet as a body paragraph (never a Header). Each sheet after the
@@ -582,7 +533,7 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     out.push(new Paragraph({
       spacing: { after: 80 },
       border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: TAN, space: 4 } },
-      children: [new TextRun({ text: `${title}: ${longDate(sheet.date)}`, font: headFace, size: 36, bold: true, color: GREEN })],
+      children: [new TextRun({ text: `Prep List: ${longDate(sheet.date)}`, font: headFace, size: 36, bold: true, color: GREEN })],
     }));
 
     // The sign-off rides right-aligned on the last header line instead of taking a line of
@@ -594,7 +545,7 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
       run('Prepped: _________   Checked: _________', { bold: true }),
     ];
     const headerLine = (children, last) => new Paragraph({
-      spacing: { after: last ? gap : 20 },
+      spacing: { after: last ? 40 : 20 },
       // At the true right margin (W). TabStopPosition.MAX sits 0.23in short of it.
       tabStops: [{ type: TabStopType.RIGHT, position: W }],
       children: last ? [...children, ...signOff] : children,
@@ -619,15 +570,14 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
         out.push(headerLine([run(courses.join('  |  ') + ' PM')], k === sheet.tonight.length - 1));
       });
     } else {
-      out.push(headerLine([run(noDinner, { bold: true })], true));
+      out.push(headerLine([run('No dinner service tonight. Advance prep only.', { bold: true })], true));
     }
     return out;
   };
 
-  // The prep list: Every Day, Past Due and Advance Prep. The Service Timeline left it for a
-  // document of its own on 2026-11-20 (Chef).
+  // The prep list: Every Day, Past Due and Advance Prep.
   const prepChildren = (sheet, first) => {
-    const out = sheetHead(sheet, first, 'Prep List', 'No dinner service tonight. Advance prep only.', 40);
+    const out = sheetHead(sheet, first);
     let firstSection = true;
     const section = (title, note) => { const p = h2(title, firstSection, note); firstSection = false; return p; };
 
@@ -650,10 +600,7 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     }
 
     if (sheet.advance.length) {
-      const start = sheet.timed.length ? sheet.timed[0].minute : null;
-      out.push(section('Advance Prep', start != null
-        ? `Any time today. Finish before the service timeline starts at ${clock(start)}.`
-        : 'Any time today, for the dinners named in each band.'));
+      out.push(section('Advance Prep', 'Any time today, for the dinners named in each band.'));
       out.push(groupedTable(ADV_COLS, [CHECK_CHAR, 'Item', 'Task'], sheet.advance,
         (r, fill) => [textCell(r.component, ADV_COLS[1], fill), textCell(r.text, ADV_COLS[2], fill)]));
     }
@@ -661,27 +608,6 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     // No spacer paragraph here: the next sheet's logo paragraph follows the table directly.
     // A spacer after a table that ends at the bottom of the page lands on a blank page.
     return out;
-  };
-
-  // The Service Timeline: the header, then one table of the day's clock-time tasks. A
-  // timed task can roll to the day before its dinner (an offset past midnight), so a
-  // timeline day may have no dinner of its own. A row for tonight's dinner takes its date
-  // from the Task column header; a row for any other dinner names its own.
-  const TIMELINE_GAP = 120;
-  const timelineChildren = (sheet, first) => {
-    const out = sheetHead(sheet, first, 'Service Timeline', 'No dinner service tonight. Each task names its dinner.', TIMELINE_GAP);
-    const body = sheet.timed.map((r, i) => {
-      const fill = i % 2 === 1 ? LIGHT : null;
-      const who = r.components.join(', ');   // the header or the task text names the dinner
-      return new TableRow({ cantSplit: true, children: [
-        boxCell(fill, r.done),
-        textCell(clock(r.minute), TIME_COLS[1], fill, { bold: true }),
-        textCell(who, TIME_COLS[2], fill),
-        textCell(r.text, TIME_COLS[3], fill),
-      ] });
-    });
-    out.push(table(TIME_COLS, [CHECK_CHAR, 'Time', 'Item', sheet.timelineTaskHead], body));
-    return out;   // no spacer after the table, as on the prep list
   };
 
   // ---- Height estimate (constants above) --------------------------------------
@@ -699,22 +625,16 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     }
     return lines;
   };
-  // `part` is 'prep' (the prep list) or 'timeline' (the Service Timeline document).
-  const estimateSheet = (sheet, d, part = 'prep') => {
+  const estimateSheet = (sheet, d) => {
     const rowPt = (lines) => lines * d.line / 20 + 2 * d.pad / 20 + 0.5;
     const textLine = d.sz / 2 * 1.3 + 1.5;
     const h2Pt = d.h2 / 2 * 1.35 + 8.5;
-    // `boldFirst`: the first cell prints bold (the timeline's Time, Past Due's Was Due).
+    // `boldFirst`: the first cell prints bold (Past Due's Was Due).
     const rowsPt = (cols, cells, boldFirst = false) =>
       rowPt(Math.max(...cells.map((t, i) => wrapLines(t, cols[i + 1], d, boldFirst && i === 0))));
     // Each dinner tonight takes its "Tonight" line (bold, and it can wrap) plus the course line.
     const tonightLines = sheet.tonight.reduce((n, s) => n + wrapLines(`Tonight: ${tonightText(s)}`, W, d, true) + 1, 0);
     let h = 39 + 36 + (sheet.tonight.length ? tonightLines : 1) * textLine + 2;
-    if (part === 'timeline') {
-      h += (TIMELINE_GAP - 40) / 20 + rowPt(1);
-      for (const r of sheet.timed) h += rowsPt(TIME_COLS, [clock(r.minute), r.components.join(', '), r.text], true);
-      return h;
-    }
     const grouped = (groups, cols, cellsOf, boldFirst) => {
       let t = rowPt(1);
       // A band is part bold ("For Tue 11/24 dinner"), part regular; measured all bold, to be safe.
@@ -726,10 +646,9 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     if (sheet.advance.length) h += h2Pt + grouped(sheet.advance, ADV_COLS, r => [r.component, r.text]);
     return h;
   };
-  const pickDensity = (sheet, part) => DENSITIES.find(d => estimateSheet(sheet, d, part) <= BODY_PT - FIT_MARGIN) || DENSITIES[DENSITIES.length - 1];
-  // Density, estimate and spill for one part of a day, each document sized on its own.
-  const fitOf = (sheet, part) => {
-    const density = pickDensity(sheet, part), estimate = estimateSheet(sheet, density, part);
+  const pickDensity = (sheet) => DENSITIES.find(d => estimateSheet(sheet, d) <= BODY_PT - FIT_MARGIN) || DENSITIES[DENSITIES.length - 1];
+  const fitOf = (sheet) => {
+    const density = pickDensity(sheet), estimate = estimateSheet(sheet, density);
     return { density, estimate, maySpill: estimate > BODY_PT - FIT_MARGIN };
   };
 
@@ -742,17 +661,11 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
 
   // ---- Document -------------------------------------------------------------
   // Every sheet gets its density even when no document is built: the report and the web
-  // app's on-screen sheet both use it. The prep list's fit is s.density / s.estimate /
-  // s.maySpill; the Service Timeline's is s.timelineFit (null on a day with no timed rows).
-  for (const s of sheets) {
-    const prep = fitOf(s, 'prep');
-    Object.assign(s, { density: prep.density, estimate: prep.estimate, maySpill: prep.maySpill });
-    s.timelineFit = hasTimeline(s) ? fitOf(s, 'timeline') : null;
-  }
+  // app's on-screen sheet both use it (s.density, s.estimate, s.maySpill).
+  for (const s of sheets) Object.assign(s, fitOf(s));
   // A day with every task checked off has nothing left to print.
   const inRange = only ? sheets.filter((s) => s.key === only) : sheets;
   const prepSheets = inRange.filter(hasPrepRows);
-  const timelineSheets = inRange.filter(hasTimeline);
   const first = services[0], last = services[services.length - 1];
   const span = only ? shortDate(parseYMD(only))
     : first.key === last.key ? shortDate(first.date) : `${shortDate(first.date)} to ${shortDate(last.date)}`;
@@ -796,17 +709,15 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
     });
   };
   const doc = makeDoc('Prep List', prepSheets, prepChildren, (s) => s.density);
-  const timelineDoc = makeDoc('Service Timeline', timelineSheets, timelineChildren, (s) => s.timelineFit.density);
 
   // ---- Report ---------------------------------------------------------------
   const slug = (s) => String(s).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const stemTail = [...(only ? [only] : [first.key, ...(first.key !== last.key ? ['to', last.key] : [])]),
     ...(REQ.label ? [slug(REQ.label)] : [])];
   const stem = ['FiveOaks_Prep_List', ...stemTail].join('_');
-  const timelineStem = ['FiveOaks_Service_Timeline', ...stemTail].join('_');
 
   // Plain-text schedule, so the run can be checked and summarized without opening the
-  // documents. It lists the timeline rows under their day too, after the prep rows.
+  // document.
   const report = [];
   for (const w of warnings) report.push(`WARNING: ${w}`);
   for (const [name, users] of Object.entries(batchUsers)) report.push(`batch: ${name} x${users.length} for ${users.map(svcShort).join(' + ')}`);
@@ -814,28 +725,23 @@ function build({ menu: MENU, request: REQ, docx, logo: logoBuffer, fonts = {}, o
   report.push(`today: ${todayStr}`);
   for (const s of services) report.push(`service ${s.key}${hostTag(s)}  ${s.menuLabel}  ${guestText(s)}`);
   if (tickedEarlier) report.push(`ticked off before today, left off the sheets: ${tickedEarlier}`);
-  let boxes = 0, prepBoxes = 0, timelineBoxes = 0;
+  let boxes = 0;
   const count = (g) => g.reduce((k, [, l]) => k + l.length, 0);
   const x = (r) => (r.done ? '[x] ' : '');
   for (const s of sheets) {
     // Rows on the sheet as built (checked ones only with show_done). total, done and the
     // *Open counts above cover every task that day, shown or not.
-    Object.assign(s.counts, { daily: s.daily.length, pastDue: count(s.pastDue), advance: count(s.advance), timed: s.timed.length });
-    prepBoxes += s.counts.daily + s.counts.pastDue + s.counts.advance;
-    timelineBoxes += s.counts.timed;
-    report.push(`\n== ${longDate(s.date)}  (${s.counts.daily ? `daily ${s.counts.daily}, ` : ''}past due ${s.counts.pastDue}, advance ${s.counts.advance}, timeline ${s.counts.timed}` +
+    Object.assign(s.counts, { daily: s.daily.length, pastDue: count(s.pastDue), advance: count(s.advance) });
+    boxes += s.counts.daily + s.counts.pastDue + s.counts.advance;
+    report.push(`\n== ${longDate(s.date)}  (${s.counts.daily ? `daily ${s.counts.daily}, ` : ''}past due ${s.counts.pastDue}, advance ${s.counts.advance}` +
       `${s.counts.done ? `, ticked ${s.counts.done}` : ''})` +
-      `  [${s.density.name}, est ${Math.round(s.estimate)} of ${Math.round(BODY_PT)} pt${s.maySpill ? ', MAY SPILL' : ''}]` +
-      (s.timelineFit ? `  timeline [${s.timelineFit.density.name}, est ${Math.round(s.timelineFit.estimate)} of ${Math.round(BODY_PT)} pt${s.timelineFit.maySpill ? ', MAY SPILL' : ''}]` : ''));
+      `  [${s.density.name}, est ${Math.round(s.estimate)} of ${Math.round(BODY_PT)} pt${s.maySpill ? ', MAY SPILL' : ''}]`);
     for (const r of s.daily) report.push(`  ${x(r)}daily ${r.component}: ${r.text}`);
     for (const [svc, l] of s.pastDue) for (const r of l) report.push(`  ${x(r)}PAST DUE (was ${ymd(r.dueDate)}) [${serviceTag(svc)}${hostTag(svc)}] ${r.component}: ${r.text}`);
     for (const [svc, l] of s.advance) for (const r of l) report.push(`  ${x(r)}advance [${serviceTag(svc)}${hostTag(svc)}] ${r.component}: ${r.text}`);
-    for (const r of s.timed) report.push(`  ${x(r)}${clock(r.minute).padStart(8)}  ${r.components.join(', ')}: ${r.text}`);
   }
-  boxes = prepBoxes + timelineBoxes;
 
-  return { doc, timelineDoc, report, stem, timelineStem, sheets, boxes, prepBoxes, timelineBoxes,
-    sheetCount: { prep: prepSheets.length, timeline: timelineSheets.length }, services, warnings, frozenShares, batchUsers, todayStr, tickedEarlier, fonts: { head: headFace, body: bodyFace, box: BOX_FONT } };
+  return { doc, report, stem, sheets, boxes, sheetCount: prepSheets.length, services, warnings, frozenShares, batchUsers, todayStr, tickedEarlier, fonts: { head: headFace, body: bodyFace, box: BOX_FONT } };
 }
 
 return { build, PrepError, parseTask, taskKey, longDate, shortDate, parseYMD, ymd, clock };
