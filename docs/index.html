@@ -397,9 +397,9 @@ details.past .tickets { margin-top: 10px; }
     excluded: new Set(),  // services unticked from the prep list
     prepDate: null,       // the day picked on the calendar (YYYY-MM-DD)
     prepShown: null,      // the day whose View and Download buttons are showing
-    viewOpen: false,      // 'prep' or 'timeline' while that day's sheet is open on screen
+    viewOpen: false,      // 'prep' while that day's sheet is open on screen
     dlStatus: '',
-    dlPart: null,         // the document dlStatus is about: 'prep' or 'timeline'
+    dlPart: null,         // the document dlStatus is about: 'prep'
     notice: '',
     showDone: false,      // the on-screen sheet also shows checked-off tasks
     pastOpen: false,      // the Past dinners section is open (it stays open across redraws)
@@ -789,7 +789,7 @@ details.past .tickets { margin-top: 10px; }
   const guestWord = (s) => (s.guests ? `${s.guests} guests` : 'guest count TBD');
   const prepResult = (sheet) => {
     const n = sheet.counts;
-    const parts = [n.dailyOpen && `${n.dailyOpen} daily task${n.dailyOpen === 1 ? '' : 's'}`, n.pastDueOpen && `${n.pastDueOpen} past due`, n.advanceOpen && `${n.advanceOpen} advance prep`, n.timedOpen && `${n.timedOpen} on the service timeline`,
+    const parts = [n.dailyOpen && `${n.dailyOpen} daily task${n.dailyOpen === 1 ? '' : 's'}`, n.pastDueOpen && `${n.pastDueOpen} past due`, n.advanceOpen && `${n.advanceOpen} advance prep`,
       n.done && (n.done === n.total ? 'all checked off' : `${n.done} of ${n.total} checked off`)].filter(Boolean);
     const tonight = sheet.tonight.length
       ? `Dinner tonight: ${sheet.tonight.map((s) => `${s.host || 'Dinner'}, ${s.menuLabel}, ${guestWord(s)}`).join('; ')}.`
@@ -797,12 +797,11 @@ details.past .tickets { margin-top: 10px; }
     const notes = [];
     if (n.pastDueOpen) notes.push(`<li><b>${n.pastDueOpen} task${n.pastDueOpen === 1 ? ' is' : 's are'} past due.</b> ${n.pastDueOpen === 1 ? 'It is' : 'They are'} at the top of the sheet under Past Due: Do First. If already done, press View Prep List and tick ${n.pastDueOpen === 1 ? 'it' : 'them'} off. If not, check whether the menu still works.</li>`);
     if (sheet.maySpill) notes.push('<li><b>A full day.</b> The printed prep list may run onto a second page, even in its smallest text.</li>');
-    if (sheet.timelineFit && sheet.timelineFit.maySpill) notes.push('<li><b>A full service.</b> The printed service timeline may run onto a second page, even in its smallest text.</li>');
     const canDownload = canSave() && !!window.docx;
     const status = !window.docx ? 'The document library did not load. Reload the page to download.'
       : !canSave() ? 'Downloading works when this page is open in Claude.' : null;
-    // One row of buttons per document (Chef, 2026-11-20: the Service Timeline is its own
-    // document). A day with no timed tasks has no timeline row.
+    // One row of buttons for the prep list. The Service Timeline had a second row until
+    // Chef dropped it (2026-12-08).
     const docRow = (part, name) => `<div class="save-row">
         <button type="button" class="btn primary" data-action="view" data-part="${part}" data-key="view-${part}" aria-expanded="${state.viewOpen === part}">View ${name}</button>
         <button type="button" class="btn" data-action="download" data-part="${part}" data-key="download-${part}" ${canDownload ? '' : 'disabled'}>Download ${name}</button>
@@ -813,22 +812,18 @@ details.past .tickets { margin-top: 10px; }
       <p>${esc(tonight)}</p>
       ${notes.length ? `<ul class="notes">${notes.join('')}</ul>` : ''}
       ${docRow('prep', 'Prep List')}
-      ${n.timedTotal ? docRow('timeline', 'Service Timeline') : ''}
       ${state.viewOpen ? sheetView(sheet, state.viewOpen) : ''}
     </div>`;
   };
 
-  // The day's sheet on screen, laid out like the printed one, a box per task. `part` picks
-  // the document: 'prep' is the prep list (Every Day, Past Due, Advance Prep), 'timeline'
-  // the Service Timeline (Chef, 2026-11-20: its own document).
+  // The day's sheet on screen, laid out like the printed one, a box per task: the prep list
+  // (Every Day, Past Due, Advance Prep). `part` is always 'prep'.
   const COURSE_LABELS = [['Appetizers', 'appetizers'], ['Salad or Soup', 'salad'], ['Dinner', 'dinner'], ['Dessert', 'dessert']];
   const sheetView = (sheet, part) => {
-    const isTimeline = part === 'timeline';
-    const title = isTimeline ? 'Service Timeline' : 'Prep List';
+    const title = 'Prep List';
     const n = sheet.counts;
-    const doneHere = isTimeline ? n.timedDone : n.done - n.timedDone;
-    const totalHere = isTimeline ? n.timedTotal : n.total - n.timedTotal;
-    const rowsHere = isTimeline ? sheet.timed.length : sheet.daily.length + sheet.pastDue.length + sheet.advance.length;
+    const doneHere = n.done, totalHere = n.total;
+    const rowsHere = sheet.daily.length + sheet.pastDue.length + sheet.advance.length;
     const svcTag = (s) => `${P.shortDate(s.date)} dinner${s.host ? ` | ${s.host}` : ''}`;
     const band = (svc, cols) => `<tr class="band"><td colspan="${cols}"><b>For ${esc(svcTag(svc))}</b> &nbsp; ${esc(svc.menuLabel)} &nbsp;|&nbsp; ${esc(guestWord(svc))}</td></tr>`;
     // Each box is a real checkbox. Tapping anywhere on the row ticks it too, an easier target
@@ -849,8 +844,7 @@ details.past .tickets { margin-top: 10px; }
       const courses = COURSE_LABELS.filter(([, c]) => s.times[c] != null && served.has(c))
         .map(([label, c]) => `${label} ${P.clock(s.times[c]).replace(/ [AP]M$/, '')}`).join('  |  ');
       return `<p><b class="g">Tonight:</b> <b>${esc(`${s.host ? s.host + '  |  ' : ''}${s.menuLabel}  |  ${guestWord(s)}`)}</b></p><p>${esc(courses)} PM</p>`;
-    }).join('') : `<p><b>${isTimeline ? 'No dinner service tonight. Each task names its dinner.' : 'No dinner service tonight. Advance prep only.'}</b></p>`;
-    const start = sheet.timed.length ? sheet.timed[0].minute : null;
+    }).join('') : '<p><b>No dinner service tonight. Advance prep only.</b></p>';
     return `<article class="sheet" aria-label="${title} for ${esc(longDay(sheet.key))}">
       <div class="sheet-bar"><button type="button" class="btn quiet" data-action="close-view" data-part="${part}" data-key="close-view">Close</button></div>
       <div class="logo" role="img" aria-label="Five Oaks"></div>
@@ -864,21 +858,15 @@ details.past .tickets { margin-top: 10px; }
         ${doneHere ? `<button type="button" class="btn quiet show-done" data-action="show-done" data-key="show-done" aria-pressed="${state.showDone}">${state.showDone ? 'Hide checked tasks' : `Show checked tasks (${doneHere})`}</button>` : ''}
       </div>
       ${rowsHere ? '' : `<p class="all-done-note"><b>${totalHere ? `Everything on this ${title.toLowerCase()} is checked off.` : `Nothing on the ${title.toLowerCase()} this day.`}</b></p>`}
-      ${isTimeline ? timelineTable(sheet, rowTag, tickCell) : ''}
-      ${!isTimeline && sheet.daily.length ? `<h4>Every Day<span>First thing each day.</span></h4><div class="table-scroll"><table>
+      ${sheet.daily.length ? `<h4>Every Day<span>First thing each day.</span></h4><div class="table-scroll"><table>
         <thead><tr><th aria-label="Done"></th><th>Item</th><th>Task</th></tr></thead>
         <tbody>${sheet.daily.map((r, i) => `${rowTag(r, i)}${tickCell(r)}<td class="item">${esc(r.component)}</td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-      ${!isTimeline && sheet.pastDue.length ? `<h4>Past Due: Do First</h4><p class="save-status">These were scheduled before today and aren't ticked off. Tick the ones already done. Do the rest now, or tell the chef if the service plan has to change.</p>
+      ${sheet.pastDue.length ? `<h4>Past Due: Do First</h4><p class="save-status">These were scheduled before today and aren't ticked off. Tick the ones already done. Do the rest now, or tell the chef if the service plan has to change.</p>
         ${grouped(sheet.pastDue, ['Was Due', 'Item', 'Task'], (r) => `<td class="time">${esc(P.shortDate(r.dueDate))}</td><td class="item">${esc(r.component)}</td><td>${esc(r.text)}</td>`)}` : ''}
-      ${!isTimeline && sheet.advance.length ? `<h4>Advance Prep<span>${esc(start != null ? `Any time today. Finish before the service timeline starts at ${P.clock(start)}.` : 'Any time today, for the dinners named in each band.')}</span></h4>
+      ${sheet.advance.length ? `<h4>Advance Prep<span>Any time today, for the dinners named in each band.</span></h4>
         ${grouped(sheet.advance, ['Item', 'Task'], (r) => `<td class="item">${esc(r.component)}</td><td>${esc(r.text)}</td>`)}` : ''}
     </article>`;
   };
-  // The Service Timeline's one table: no section heading, the sheet's title names it.
-  const timelineTable = (sheet, rowTag, tickCell) => !sheet.timed.length ? '' : `<div class="table-scroll"><table>
-        <thead><tr><th aria-label="Done"></th><th>Time</th><th>Item</th><th>${esc(sheet.timelineTaskHead || 'Task')}</th></tr></thead>
-        <tbody>${sheet.timed.map((r, i) => `${rowTag(r, i)}${tickCell(r)}<td class="time">${esc(P.clock(r.minute))}</td>
-          <td class="item">${esc(r.components.join(', '))}</td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div>`;
 
   const renderStatus = () => {
     const msg = {
@@ -1061,20 +1049,20 @@ details.past .tickets { margin-top: 10px; }
         : "Saving files isn't available in this view.";
     }
   };
-  // `part` is 'prep' (the prep list) or 'timeline' (the Service Timeline document).
+  // `part` is 'prep', the prep list (the only document since 2026-12-08).
   const downloadDay = async (part) => {
     const key = state.prepShown;
     if (!key || !canSave() || !window.docx) return;
-    const name = part === 'timeline' ? 'service timeline' : 'prep list';
+    const name = 'prep list';
     Object.assign(state, { dlPart: part, dlStatus: 'Preparing the file\u2026' }); render();
     try {
       if (!logoBytes) logoBytes = new Uint8Array(await (await fetch('FiveOaksLogo.png')).arrayBuffer());
       const r = P.build({ menu: state.menu, request: requestFor(included()), docx: window.docx, logo: logoBytes, only: key });
       const day = r.sheets.find((s) => s.key === key);
-      const doc = part === 'timeline' ? r.timelineDoc : r.doc;
-      const total = !day ? 0 : part === 'timeline' ? day.counts.timedTotal : day.counts.total - day.counts.timedTotal;
+      const doc = r.doc;
+      const total = !day ? 0 : day.counts.total;
       if (!doc) state.dlStatus = total ? `Everything on that ${name} is checked off. Nothing left to print.` : `Nothing on the ${name} that day.`;
-      else await saveFile(`${part === 'timeline' ? r.timelineStem : r.stem}.docx`, await window.docx.Packer.toBlob(doc));
+      else await saveFile(`${r.stem}.docx`, await window.docx.Packer.toBlob(doc));
     } catch (e) {
       state.dlStatus = e instanceof P.PrepError ? `The ${name} couldn't be built: ${e.message}` : `The ${name} couldn't be built. Reload the page and try again.`;
     }
