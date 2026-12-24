@@ -37,12 +37,12 @@ Fill-in rules:
   the meal number, or the dessert key. Use the `ti-salad` icon for a salad and `ti-soup`
   for a soup. When he adds an appetizer, add a pill to its group (`category` `duck` or
   `non-duck`) with the `appetizers` key as its `data-value`, in alphabetical order. The
-  appetizer groups use plain pills, not cards: the Duck group has 24 dishes.
+  appetizer groups use plain pills, not cards: the Duck group has 25 dishes.
 
 If `show_widget` is not available in the session, fall back to a numbered menu in plain
 text, in course order (duck appetizers, non-duck appetizers, salads and soups, dinners,
 desserts), and ask Chef to reply with one number per menu. Don't use the multiple-choice
-question tool: it caps a question at 4 options, and there are 24 duck appetizers.
+question tool: it caps a question at 4 options, and there are 25 duck appetizers.
 
 ## Template (one booking)
 
@@ -80,6 +80,7 @@ question tool: it caps a question at 4 options, and there are 24 duck appetizers
         <button type="button" class="elicit-pill" data-value="fried-duck-tenders">Fried Duck Tenders</button>
         <button type="button" class="elicit-pill" data-value="smoked-duck-breast">Smoked Duck Breast</button>
         <button type="button" class="elicit-pill" data-value="sweet-potato-sushi-rolls">Sweet Potato Sushi Rolls with Cured Smoked Duck</button>
+        <button type="button" class="elicit-pill" data-value="wild-mallard-duck-breast-chili">Wild Mallard Duck Breast Chili</button>
         <button type="button" class="elicit-pill" data-value="none">No duck appetizer</button>
       </div>
     </div>
@@ -129,7 +130,6 @@ question tool: it caps a question at 4 options, and there are 24 duck appetizers
         <button type="button" class="elicit-pill" data-value="bacon-salad" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:220px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-salad" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">2. House Bacon Salad</span><br><span style="font-size:11px; color:var(--text-muted)">Spinach, egg, warm bacon dressing</span></span></button>
         <button type="button" class="elicit-pill" data-value="caesar-salad" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:220px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-salad" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">3. Caesar Salad</span><br><span style="font-size:11px; color:var(--text-muted)">Romaine, croutons, parm</span></span></button>
         <button type="button" class="elicit-pill" data-value="duck-gumbo" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:220px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-soup" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">4. Duck Gumbo</span><br><span style="font-size:11px; color:var(--text-muted)">Rice, scallions, parsley</span></span></button>
-        <button type="button" class="elicit-pill" data-value="mallard-chili" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:220px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-soup" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">5. Wild Mallard Duck Breast Chili</span><br><span style="font-size:11px; color:var(--text-muted)">Dried chiles, beans, lime crème fraîche</span></span></button>
         <button type="button" class="elicit-pill" data-value="none">No salad or soup</button>
       </div>
     </div>

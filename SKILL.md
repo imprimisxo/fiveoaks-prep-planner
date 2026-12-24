@@ -59,7 +59,7 @@ under `appetizers`; the web app and the chat selection menu show them as buttons
 |---|---|
 | Date | Resolve "next Friday" or "the 6th" against today's date and say the date you used |
 | Guests | Prints in every band so the cook knows how many steaks, slices, skillets |
-| Salad or soup | 1-5, see below, or `none` |
+| Salad or soup | 1-4, see below, or `none` |
 | Meal | 1-5, see below |
 | Dessert | `skillet-cookie`, `cheesecake`, `bread-pudding`, `brownie`, `lemon-icebox-pie`, `fudgy-cocoa-brownie`, or `none` |
 
@@ -69,7 +69,6 @@ under `appetizers`; the web app and the chat selection menu show them as buttons
 | 2. House Bacon Salad | `bacon-salad` | -6 hours |
 | 3. Caesar Salad | `caesar-salad` | -4 hours |
 | 4. Duck Gumbo | `duck-gumbo` | -7 days, gumbo made |
-| 5. Wild Mallard Duck Breast Chili | `mallard-chili` | -3 days, duck thawed |
 
 The request's `salad` field takes the key, the number (`2` or `"#2"`), or the name.
 
@@ -481,7 +480,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   `desserts` with `name`, a `short` name for headers, and its `components` in plating
   order. Meal keys are numbers. Salad, soup, and dessert keys are lowercase with hyphens.
   Then add its card to `references/selection_menu.md` with the same key.
-- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 57 dishes, each with a
+- **Appetizers:** the `appetizers` map (Chef, 2026-10-25) holds 58 dishes, each with a
   `category` (`duck` or `non-duck`), `name`, `short`, and `components`. Each component has
   `"course": "appetizers"`, which keys off 6:00 PM, and its tasks come from the dish's html
   SOP in `/Users/cheflance/Five_Oaks/SOP`. To add an appetizer, add its component and an
@@ -489,7 +488,7 @@ All menu edits go in `data/menu.json`. The script needs no changes.
   its own. Keep each `short` unique: the request can name a dish by it.
 - **Salads & Soups:** a menu section (`salads_soups`) like desserts, one choice per
   dinner, picked with the request's `salad` field. It's part of the dinner, not an
-  appetizer. Each entry carries Chef's `number` (1-5) besides its key. Their components
+  appetizer. Each entry carries Chef's `number` (1-4) besides its key. Their components
   take `"course": "salad"`, which keys off 7:00 PM, ahead of the 7:30 PM entrees. A
   component listed both as the salad and in `extras` isn't doubled.
 - **Shared components:** Au Gratin Rice, Sauteed Green Beans, Lemon Grilled Asparagus, Blue
@@ -573,12 +572,6 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
 - **Salads & Soups list (2026-10-23):** Chef's four items, numbered 1-4 and entered in
   his wording. "Ceasar" is spelled Caesar. His Duck Gumbo list replaced the 15-step
   version derived from FiveOaks_SOP_Duck_Confit_Gumbo the day before.
-- **Wild Mallard Duck Breast Chili (2026-12-24):** salad or soup 5, from
-  FiveOaks_SOP_Wild_Mallard_Duck_Breast_Chili (SOP/Starters). Chef chose wild mallard over
-  farm-raised duck, approved the SOP, and said publish. 1.5 kg trimmed breast, 12 bowls of
-  340 g. Duck thawed at -3 days; pickled red onions at -2 days if none are on hand; duck
-  trimmed and pellet-checked, chile purée, base, and lime crème fraîche at -1 day; the duck
-  is seasoned, seared, and finished on service day so it stays tender.
 - **Gumbo freeze and thaw:** the gumbo is made at -7 days. The SOP allows only 3-4 days
   refrigerated, so it's frozen the same day, with the duck in separate containers. Both
   are pulled to the reefer to thaw at -2 days, inside the SOP's 24-48 hour thaw. Chef
@@ -949,6 +942,13 @@ which is the source of truth. Never re-import from the .docx, or they will be lo
     and boards built at -5 minutes; boards out at 0 hours, crocks refreshed as they
     thicken, back in 2 hours. Its 8 rows, each timed task 45 characters or less: 4,375
     single-dinner menus, heaviest 467.1 pt, no spill.
+    The Wild Mallard Duck Breast Chili ("Mallard Chili") joined the Duck group on
+    2026-12-24 from FiveOaks_SOP_Wild_Mallard_Duck_Breast_Chili (Chef chose wild mallard
+    over farm-raised duck; it was entered as salad or soup 5 that morning and he moved it
+    to the duck appetizers the same day): 1.5 kg trimmed breast, 12 bowls of 340 g. Duck
+    thawed at -3 days; pickled red onions at -2 days if none are on hand; duck trimmed and
+    pellet-checked, chile purée, base, and lime crème fraîche at -1 day; the duck is
+    seasoned, seared, and finished on service day so it stays tender.
     Their prep
     lists carry Chef's calls: pizza
     and flatbread toppings at -2 days, spinach dip made at -3 days, prosciutto started at
