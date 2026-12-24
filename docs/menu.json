@@ -512,6 +512,14 @@
       "components": [
         "Duck Gumbo"
       ]
+    },
+    "mallard-chili": {
+      "number": 5,
+      "name": "Wild Mallard Duck Breast Chili",
+      "short": "Mallard Chili",
+      "components": [
+        "Wild Mallard Duck Breast Chili"
+      ]
     }
   },
   "meals": {
@@ -1090,6 +1098,25 @@
         "-1 hours, fold in the duck and simmer to 165°F",
         "-30 minutes, finish and season the gumbo; warm the bowls",
         "0 hour, plate and serve"
+      ]
+    },
+    "Wild Mallard Duck Breast Chili": {
+      "course": "salad",
+      "_note": "Added 2026-12-24 from FiveOaks_SOP_Wild_Mallard_Duck_Breast_Chili (SOP/Starters), on the SOP's Step 1 timeline; Chef chose wild mallard, approved the SOP, and said publish the same day. Source batch kept: 1.5 kg trimmed wild mallard breast, 12 bowls of 340 g (12 oz). Frozen duck into the reefer at -3 days; the house Pickled Red Onions made at -2 days if none are on hand; duck trimmed, checked for pellets, diced, and chilled unseasoned, garlic roasted, chile purée blended, base cooked with the beans and cooled, and lime crème fraîche made at -1 day; duck seasoned at -1 3/4 hours; base reheated at -1 1/4 hours; duck seared in 6 batches at -45 minutes and simmered gently to 165°F from -25 minutes; chocolate, vinegar, lime, and salt at -15 minutes; bowls filled at -5 minutes; served at 7:00 PM.",
+      "tasks": [
+        "-3 days, thaw mallard breast in reefer, in a pan, if frozen",
+        "-2 days, make pickled red onions per SOP; skip if on hand",
+        "-1 days, trim duck, pellet check, dice 1.5 kg; chill unsalted",
+        "-1 days, roast 2 garlic heads; toast, soak, blend chile purée",
+        "-1 days, make chili base with beans per SOP; cool and chill",
+        "-1 days, lime crème fraîche; check cornbread, strips, pepitas",
+        "-1 ¾ hours, season duck, 12 g salt, 4 g pepper; chill",
+        "-1 ¼ hours, base to 165°F; pepitas; drain onions",
+        "-45 minutes, sear duck in 6 batches into the base",
+        "-25 minutes, simmer gently; duck to 165°F",
+        "-15 minutes, bay out; chocolate, vinegar, lime",
+        "-5 minutes, fill 12 bowls at 340 g; garnish",
+        "0 hour, serve with cornbread; tell table wild duck"
       ]
     },
     "Bone-in Cowboy Ribeye": {
